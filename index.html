@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FloraDesk</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="script/script.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
   <body class="sm:ml-24 md:ml-64 ml-0 bg-gray-200 grid">
@@ -96,7 +98,7 @@
       <h3 class="text-green-800 font-bold text-2xl">FloraDesk</h3>
     </section>
     <section
-      class="grid grid-cols-1 gap-5 px-6 py-4 md:grid-cols-2 items-center border"
+      class="grid grid-cols-1 gap-5 px-6 py-4 md:grid-cols-2 items-center "
     >
       <div>
         <p class="font-semibold text-lg text-emerald-700">Aperçu du jour</p>
@@ -113,13 +115,13 @@
     </section>
     <!-- kpis -->
     <section
-      class="grid grid-cols-1 xl:grid-cols-2 items-center justify-center border"
+      class="grid grid-cols-1 xl:grid-cols-2 items-center justify-center "
     >
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center border"
+        class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center "
       >
         <div
-          class="flex gap-3 border border-gray-400 rounded-xl m-6 p-4 min-w-[250px] min-h-[90px]"
+          class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]"
         >
           <div
             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
@@ -133,7 +135,7 @@
           </div>
         </div>
 
-        <div class="flex gap-3 border border-gray-400 rounded-xl m-6 p-4">
+        <div class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4">
           <div
             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
           >
@@ -146,7 +148,7 @@
           </div>
         </div>
 
-        <div class="flex gap-3 border border-gray-400 rounded-xl m-6 p-4">
+        <div class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4">
           <div
             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
           >
@@ -161,48 +163,48 @@
       </div>
 
       <!-- meteo -->
-      <div class=" rounded-xl bg-emerald-800 m-6 p-4">
-        <div>
-          <div>
-            <p>Météo locale</p>
-            <input type="text" />
+      <div class=" grid gap-3 rounded-xl bg-emerald-800 m-6 p-4">
+        <div class="flex items-center gap-8 ">
+          <div class="flex-1">
+            <p class="text-sm font-medium text-white/75 mb-2">Météo locale</p>
+            <input class="px-3 h-9 w-full border border-gray-400 rounded-lg text-white" type="text" placeholder="Youssufia"/>
           </div>
-          <p>24°</p>
+          <p class="text-white text-2xl">24°</p>
         </div>
-        <hr />
-        <div>
-          <div>
-            <p></p>
-            <p>Vent<br /><span>12 km/h</span></p>
+        <hr class="text-white/75" />
+        <div class="grid  grid-cols-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="wind" class="h-5 w-5 shrink-0 text-white/75" aria-hidden="true"></i>
+            <p class="font-normal text-white/75">Vent<br /><span class="font-medium text-white/75">12 km/h</span></p>
           </div>
-          <div>
-            <p>Précipitations</p>
-            <p>Précipitations<br /><span>0 mm</span></p>
+          <div class="flex items-center gap-2">
+            <i data-lucide="droplet" class="h-5 w-5 shrink-0 text-white/75" aria-hidden="true"></i>
+            <p class="font-normal text-white/75">Précipitations<br /><span class="font-medium text-white/75">0 mm</span></p>
           </div>
         </div>
-        <hr />
-        <div>
-          <p></p>
-          <p>
-            Conseil pour Agadir<br /><span
-              >Conditions douces : maintenez un arrosage régulier.</span
-            >
+        <hr class="text-white/75" />
+        <div class="flex items-center gap-3 bg-white/10 rounded-lg p-2">
+            <i data-lucide="sun" class="mt-0.5 h-5 w-5 shrink-0 text-white/80" aria-hidden="true"></i>
+            <p class="font-normal text-white/75">Conseil pour Agadir<br /><span class="font-medium text-white/75">Conditions douces : maintenez un arrosage régulier.</span>
           </p>
         </div>
       </div>
     </section>
-    <section class="flex items-center justify-center border">
+    <section class="flex flex-col px-6 py-4 gap-3">
       <div>
-        <p>Votre catalogue</p>
-        <h3>Inventaire des plantes</h3>
-        <p>Gérez vos références, les quantités et les prix.</p>
+        <p class="font-normal text-base text-gray-600">Votre catalogue</p>
+        <h3 class="text-green-800 font-bold text-2xl">Inventaire des plantes</h3>
+        <p class="font-normal text-base text-gray-600">Gérez vos références, les quantités et les prix.</p>
       </div>
-      <div>
-        <input type="text" />
-        <div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 rounded-lg border border-gray-400 gap-2 px-6 py-4 ">
+        <label for="">
+            <P>recharge</P>
+            <input class=" w-full h-9 border border-gray-200 rounded-lg bg-gray-100" type="text" />
+        </label>
+        <div class="grid grid-cols-2 gap-2">
           <label for="Categorie">
             <p>Catégorie</p>
-            <select name="Categorie" id="">
+            <select class=" w-full h-9 border border-gray-200 rounded-lg bg-gray-100" name="Categorie" id="">
               <option value="">Toutes les catégories</option>
               <option value="Aromatique">Aromatique</option>
               <option value="intérieur">Plante d’intérieur</option>
@@ -211,7 +213,7 @@
           </label>
           <label for="Trier">
             <p>Trier par</p>
-            <select name="Trier" id="">
+            <select class=" w-full h-9 border border-gray-200 rounded-lg bg-gray-100" name="Trier" id="">
               <option value="Nom">Nom</option>
               <option value="Prix">Prix</option>
               <option value="Quantité">Quantité</option>
@@ -222,7 +224,7 @@
     </section>
 
     <!-- carts -->
-    <section class="flex items-center justify-center border" >
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       <!--  <div>
         <div>
           <img src="" alt="" />
@@ -254,14 +256,14 @@
       </div>-->
 
       <article
-        class="group w-full max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl"
+        class="group w-full max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl"
       >
         <!-- Image -->
         <div class="overflow-hidden">
           <img
-            src="./images/cactus.jpg"
+            src=""
             alt="Cactus en pot"
-            class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="h-48 w-full object-cover "
           />
         </div>
 
@@ -342,6 +344,7 @@
           </div>
         </div>
       </article>
+      
     </section>
     <section class="h-20"></section>
 
