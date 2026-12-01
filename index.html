@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="sm:ml-24 md:ml-64 ml-0 bg-gray-200 grid">
+    <!-- said bar -->
+    <aside
+      class="sm:flex sm:w-24 fixed left-0 hidden flex-col justify-between h-screen md:w-64 bg-emerald-950 p-6 text-white"
+    >
+      <nav class="space-y-2">
+        <h3
+          class="mx-auto mb-6 flex items-center justify-center bg-white/20 h-11 w-11 rounded-lg text-lg"
+        >
+          FD
+        </h3>
+        <a
+          href="#dashboard"
+          class="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3"
+        >
+          <i
+            data-lucide="layout-dashboard"
+            class="h-5 w-5"
+            aria-hidden="true"
+          ></i>
+          <span class="sm:hidden md:flex">Tableau de bord</span>
+        </a>
+
+        <a
+          href="#inventory"
+          class="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+        >
+          <i data-lucide="sprout" class="h-5 w-5" aria-hidden="true"></i>
+          <span class="sm:hidden md:flex">Inventaire</span>
+        </a>
+
+        <a
+          href="#weather"
+          class="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+        >
+          <i data-lucide="cloud-sun" class="h-5 w-5" aria-hidden="true"></i>
+          <span class="sm:hidden md:flex">Météo</span>
+        </a>
+      </nav>
+      <button
+        class="sm:hidden md:flex items-center gap-2 rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-700"
+      >
+        <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+        Ajouter une plante
+      </button>
+    </aside>
+
+    <!-- mobile buttom bar  -->
+    <section
+      class="sm:hidden fixed bottom-0 left-0 w-full grid grid-cols-3 bg-white rounded-t-xl"
+    >
+      <a
+        href="#dashboard"
+        class="flex flex-col items-center gap-3 rounded-xl bg-white/10 px-4 py-3"
+      >
+        <i
+          data-lucide="layout-dashboard"
+          class="h-5 w-5"
+          aria-hidden="true"
+        ></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a
+        href="#inventory"
+        class="flex flex-col items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+      >
+        <i data-lucide="sprout" class="h-5 w-5" aria-hidden="true"></i>
+        <span>Inventaire</span>
+      </a>
+
+      <a
+        href="#weather"
+        class="flex flex-col items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+      >
+        <i data-lucide="cloud-sun" class="h-5 w-5" aria-hidden="true"></i>
+        <span>Météo</span>
+      </a>
+    </section>
+    <!-- main content -->
+    <section class="flex h-12 items-center justify-center bg-white">
+      <h3
+        class="sm:hidden mx-2 text-white flex items-center justify-center bg-emerald-700 h-11 w-11 rounded-lg text-lg"
+      >
+        FD
+      </h3>
+      <h3 class="text-green-800 font-bold text-2xl">FloraDesk</h3>
+    </section>
+    <section
+      class="grid grid-cols-1 gap-5 px-6 py-4 md:grid-cols-2 items-center border"
+    >
+      <div>
+        <p class="font-semibold text-lg text-emerald-700">Aperçu du jour</p>
+        <p class="font-normal text-base text-gray-600">
+          Voici ce qui se passe dans votre pépinière aujourd’hui.
+        </p>
+      </div>
+      <button
+        class="flex items-center justify-center gap-2 rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-700"
+      >
+        <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+        Ajouter une plante
+      </button>
+    </section>
+    <!-- kpis -->
+    <section
+      class="grid grid-cols-1 xl:grid-cols-2 items-center justify-center border"
+    >
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center border"
+      >
+        <div
+          class="flex gap-3 border border-gray-400 rounded-xl m-6 p-4 min-w-[250px] min-h-[90px]"
+        >
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+          >
+            <i data-lucide="box" class="h-5 w-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class="text-gray-600">Références</p>
+            <h3 class="text-green-800 font-bold text-lg">24</h3>
+            <p class="text-gray-600">plantes différentes</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 border border-gray-400 rounded-xl m-6 p-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+          >
+            <i data-lucide="layers" class="h-5 w-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class="text-gray-600">Quantité totale</p>
+            <h3 class="text-green-800 font-bold text-lg">1286</h3>
+            <p class="text-gray-600">unités en stock</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 border border-gray-400 rounded-xl m-6 p-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+          >
+            <i data-lucide="wallet" class="h-5 w-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class="text-gray-600">Valeur du stock</p>
+            <h3 class="text-green-800 font-bold text-lg">18 450 DH</h3>
+            <p class="text-gray-600">valeur estimée</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- meteo -->
+      <div class=" rounded-xl bg-emerald-800 m-6 p-4">
+        <div>
+          <div>
+            <p>Météo locale</p>
+            <input type="text" />
+          </div>
+          <p>24°</p>
+        </div>
+        <hr />
+        <div>
+          <div>
+            <p></p>
+            <p>Vent<br /><span>12 km/h</span></p>
+          </div>
+          <div>
+            <p>Précipitations</p>
+            <p>Précipitations<br /><span>0 mm</span></p>
+          </div>
+        </div>
+        <hr />
+        <div>
+          <p></p>
+          <p>
+            Conseil pour Agadir<br /><span
+              >Conditions douces : maintenez un arrosage régulier.</span
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="flex items-center justify-center border">
+      <div>
+        <p>Votre catalogue</p>
+        <h3>Inventaire des plantes</h3>
+        <p>Gérez vos références, les quantités et les prix.</p>
+      </div>
+      <div>
+        <input type="text" />
+        <div>
+          <label for="Categorie">
+            <p>Catégorie</p>
+            <select name="Categorie" id="">
+              <option value="">Toutes les catégories</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="intérieur">Plante d’intérieur</option>
+              <option value="Succulente">Succulente</option>
+            </select>
+          </label>
+          <label for="Trier">
+            <p>Trier par</p>
+            <select name="Trier" id="">
+              <option value="Nom">Nom</option>
+              <option value="Prix">Prix</option>
+              <option value="Quantité">Quantité</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- carts -->
+    <section class="flex items-center justify-center border" >
+      <!--  <div>
+        <div>
+          <img src="" alt="" />
+        </div>
+        <div>
+          <h2>Cactus<span></span>Cactaceae</h2>
+          <p>Succulente</p>
+        </div>
+        <hr />
+        <div>
+          <p>Exposition</p>
+          <div>
+            <i></i>
+            <p>Plein soleil</p>
+          </div>
+        </div>
+        <div>
+          <p>En stock</p>
+          <p>12 unités</p>
+        </div>
+        <hr />
+        <div>
+          <h2>35 DH</h2>
+          <div>
+            <a href="">Modifier</a>
+            <a href="">Supprimer</a>
+          </div>
+        </div>
+      </div>-->
+
+      <article
+        class="group w-full max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl"
+      >
+        <!-- Image -->
+        <div class="overflow-hidden">
+          <img
+            src="./images/cactus.jpg"
+            alt="Cactus en pot"
+            class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+
+        <!-- Plant information -->
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-semibold text-stone-900">Cactus</h2>
+              <p class="mt-1 text-sm italic text-stone-500">Cactaceae</p>
+            </div>
+
+            <span
+              class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800"
+            >
+              Succulente
+            </span>
+          </div>
+
+          <hr class="my-4 border-stone-100" />
+
+          <!-- Exposure and stock -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p
+                class="text-[10px] font-medium uppercase tracking-wide text-stone-400"
+              >
+                Exposition
+              </p>
+
+              <div class="mt-1 flex items-center gap-2 text-sm text-stone-700">
+                <i
+                  data-lucide="sun"
+                  class="h-4 w-4 text-emerald-800"
+                  aria-hidden="true"
+                ></i>
+                <span>Plein soleil</span>
+              </div>
+            </div>
+
+            <div>
+              <p
+                class="text-[10px] font-medium uppercase tracking-wide text-stone-400"
+              >
+                En stock
+              </p>
+              <p class="mt-1 text-sm font-medium text-stone-700">12 unités</p>
+            </div>
+          </div>
+
+          <hr class="my-4 border-stone-100" />
+
+          <!-- Price and actions -->
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="font-semibold text-stone-900">35 DH</p>
+              <p class="text-xs text-stone-400">/ unité</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Modifier Cactus"
+                class="flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50"
+              >
+                <i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>
+                Modifier
+              </button>
+
+              <button
+                type="button"
+                aria-label="Supprimer Cactus"
+                class="flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50"
+              >
+                <i data-lucide="trash-2" class="h-4 w-4" aria-hidden="true"></i>
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="h-20"></section>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
