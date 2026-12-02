@@ -180,52 +180,52 @@ function displayPlants(plantsArray) {
 }
 
 
-// function regex(){
-//     let valid = true
-//     error_nom.hidden = true
-//     error_categorie.hidden = true
-//     error_exposition.hidden = true
-//     error_quantite.hidden = true
-//     error_prix.hidden = true
-//     error_URL.hidden = true
+function regex(){
+    let valid = true
+    error_nom.hidden = true
+    error_categorie.hidden = true
+    error_exposition.hidden = true
+    error_quantite.hidden = true
+    error_prix.hidden = true
+    error_URL.hidden = true
 
-//     const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
-//     const numberRegex = /^\d+$/;                 
-//     const priceRegex = /^\d+(\.\d{1,2})?/;
-//     // const urlRegex = /^(https?:\/\/.*\.(?:png|jpg|jpeg|webp|svg))$/i;
-//     const urlRegex = /^https?:\/\/(?:[\w-]+\.)+[\w-]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/i;
+    const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+    const numberRegex = /^\d+$/;                 
+    const priceRegex = /^\d+(\.\d{1,2})?/;
+    // const urlRegex = /^(https?:\/\/.*\.(?:png|jpg|jpeg|webp|svg))$/i;
+    const urlRegex = /^https?:\/\/(?:[\w-]+\.)+[\w-]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/i;
 
-//     if (!nameRegex.test(dialog_name.value.trim())) {
-//         error_nom.hidden = false
-//         valid = false
-//     }
+    if (!nameRegex.test(dialog_name.value.trim())) {
+        error_nom.hidden = false
+        valid = false
+    }
 
-//     if(!dialog_categorie.value){
-//         error_categorie.hidden = false
-//         valid = false
-//     }
-//     if(!dialog_exposition.value){
-//         error_exposition.hidden = false
-//         valid = false
-//     }
+    if(!dialog_categorie.value){
+        error_categorie.hidden = false
+        valid = false
+    }
+    if(!dialog_exposition.value){
+        error_exposition.hidden = false
+        valid = false
+    }
 
-//     if (!numberRegex.test(dialog_quantite.value  )){
-//         error_quantite.hidden = false
-//         valid = false
-//     }
+    if (!numberRegex.test(dialog_quantite.value  )){
+        error_quantite.hidden = false
+        valid = false
+    }
 
         
-//     if (!priceRegex.test(dialog_prix.value )){
-//         error_prix.hidden = false
-//         valid = false
-//     }
+    if (!priceRegex.test(dialog_prix.value )){
+        error_prix.hidden = false
+        valid = false
+    }
     
-//     if (dialog_image.value.trim() !== "" && !urlRegex.test(dialog_image.value.trim())) {
-//         error_URL.hidden = false
-//         valid = false
-//     }
-//     return valid
-// }
+    if (dialog_image.value.trim() !== "" && !urlRegex.test(dialog_image.value.trim())) {
+        error_URL.hidden = false
+        valid = false
+    }
+    return valid
+}
 
 async function init() {
     plant = await fetchPlants();
@@ -262,26 +262,26 @@ openDialogBtnAside.addEventListener('click', () => {
 
 
 // form submission
-// addPlantForm.addEventListener('submit', (e) => {
-//     e.preventDefault();
+addPlantForm.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-//     if(!regex()){
-//         return
-//     }
-//     const newPlant = {
-//         id: 'plt-' + Date.now(),
-//         name: dialog_name.value,
-//         scientificName: 'N/A',
-//         category: dialog_categorie.value,
-//         exposition: dialog_exposition.value ,
-//         watering: 'Modéré',
-//         quantity: dialog_quantite.value ,
-//         price: dialog_prix.value,
-//         image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
-//     };
+    if(!regex()){
+        return
+    }
+    const newPlant = {
+        id: 'plt-' + Date.now(),
+        name: dialog_name.value,
+        scientificName: 'N/A',
+        category: dialog_categorie.value,
+        exposition: dialog_exposition.value ,
+        watering: 'Modéré',
+        quantity: dialog_quantite.value ,
+        price: dialog_prix.value,
+        image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
+    };
 
-//     plant.unshift(newPlant);
-//     displayPlants(plant);
-//     addPlantForm.reset();
-//     addPlantDialog.close()
-// });
+    plant.unshift(newPlant);
+    displayPlants(plant);
+    addPlantForm.reset();
+    addPlantDialog.close()
+});
