@@ -1,5 +1,7 @@
 
 let plant = []
+let edit_id = 0
+let plant_edit 
 // fetch and load plants data
 
 async function fetchPlants() {
@@ -20,9 +22,10 @@ async function fetchPlants() {
 }
 
 const carts = document.getElementById("carts")
-const dialog = document.getElementById("addPlantDialog")
 
-const openDialogBtn_aside = document.getElementById("openDialogBtn_aside")
+// const openDialogBtn_aside = document.getElementById("openDialogBtn_aside")
+
+const dialog = document.getElementById("addPlantDialog")
 const addPlantDialog = document.getElementById('addPlantDialog');
 const openDialogBtn = document.getElementById('openDialogBtn');
 const openDialogBtnAside = document.getElementById('openDialogBtn_aside');
@@ -159,6 +162,9 @@ function displayPlants(plantsArray) {
         editIcon.setAttribute('data-lucide', 'pencil');
         editIcon.className = 'h-4 w-4';
         editBtn.append(editIcon, document.createTextNode('Modifier'));
+        editBtn.addEventListener("click",(e)=>{
+            e.preventDefault()
+            edit_plant(plant.id)})
 
         // Supprimer Button
         deleteBtn.type = 'button';
@@ -176,6 +182,21 @@ function displayPlants(plantsArray) {
         article.appendChild(infoDiv);
         carts.appendChild(article);
     });
+
+}
+
+function edit_plant(id){
+    edit_id = id 
+    plant_edit = plant.find(plant => plant.id == id)
+    
+    dialog_name.value = plant_edit.name
+    dialog_categorie.value = plant_edit.category
+    dialog_exposition.value = plant_edit.exposition
+    dialog_quantite.value = plant_edit.quantity
+    dialog_prix.value = plant_edit.price
+    dialog_image.value = plant_edit.image
+    addPlantDialog.showModal();
+
 
 }
 
@@ -231,7 +252,6 @@ async function init() {
     plant = await fetchPlants();
     console.log("Plant variable updated:", plant);
     displayPlants(plant)
-
 }
 init()
 
@@ -262,6 +282,8 @@ openDialogBtnAside.addEventListener('click', () => {
 
 addPlantDialog.addEventListener("close",()=>{
     document.body.classList.remove("overflow-hidden")
+    addPlantForm.reset();
+
 })
 
 
@@ -274,19 +296,31 @@ addPlantForm.addEventListener('submit', (e) => {
     if(!regex()){
         return
     }
-    const newPlant = {
-        id: 'plt-' + Date.now(),
-        name: dialog_name.value,
-        scientificName: 'N/A',
-        category: dialog_categorie.value,
-        exposition: dialog_exposition.value ,
-        watering: 'Modéré',
-        quantity: dialog_quantite.value ,
-        price: dialog_prix.value,
-        image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
-    };
+    if (edit_id != 0){
+        plant_edit.name = dialog_name.value
+        plant_edit.category = dialog_categorie.value
+        plant_edit.exposition = dialog_exposition.value 
+        plant_edit.quantity = dialog_quantite.value 
+        plant_edit.price = dialog_prix.value
+        plant_edit.image = dialog_image.value ||  "assets/image/no-image-silhouette-icon-vector.webp"
+        edit_id = 0
 
-    plant.unshift(newPlant);
+    }
+    else{
+        const newPlant = {
+            id: 'plt-' + Date.now(),
+            name: dialog_name.value,
+            scientificName: 'N/A',
+            category: dialog_categorie.value,
+            exposition: dialog_exposition.value ,
+            watering: 'Modéré',
+            quantity: dialog_quantite.value ,
+            price: dialog_prix.value,
+            image: dialog_image.value ||   "assets/image/no-image-silhouette-icon-vector.webp"
+        };
+        plant.unshift(newPlant);
+        
+    }
     displayPlants(plant);
     addPlantForm.reset();
     addPlantDialog.close()
