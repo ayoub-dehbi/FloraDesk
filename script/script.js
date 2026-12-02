@@ -246,6 +246,7 @@ openDialogBtn.addEventListener('click', () => {
     error_prix.hidden = true
     error_URL.hidden = true
     addPlantDialog.showModal();
+    document.body.classList.add("overflow-hidden")
 });
 
 openDialogBtnAside.addEventListener('click', () => {
@@ -256,7 +257,12 @@ openDialogBtnAside.addEventListener('click', () => {
     error_prix.hidden = true
     error_URL.hidden = true
     addPlantDialog.showModal();
+    document.body.classList.add("overflow-hidden")
 });
+
+addPlantDialog.addEventListener("close",()=>{
+    document.body.classList.remove("overflow-hidden")
+})
 
 
 
