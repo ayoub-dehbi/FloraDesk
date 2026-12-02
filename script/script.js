@@ -48,6 +48,8 @@ const error_prix = document.getElementById("error_prix")
 const error_URL = document.getElementById("error_URL")
 
 
+const submitbtn = document.getElementById("submitbtn")
+
 
 function displayPlants(plantsArray) {
     if (!carts) return;
@@ -195,6 +197,7 @@ function edit_plant(id){
     dialog_quantite.value = plant_edit.quantity
     dialog_prix.value = plant_edit.price
     dialog_image.value = plant_edit.image
+    submitbtn.textContent = "Modifier"
     addPlantDialog.showModal();
 
 
@@ -283,6 +286,8 @@ openDialogBtnAside.addEventListener('click', () => {
 addPlantDialog.addEventListener("close",()=>{
     document.body.classList.remove("overflow-hidden")
     addPlantForm.reset();
+    submitbtn.textContent = "Ajouter"
+    edit_id = 0
 
 })
 
@@ -304,7 +309,6 @@ addPlantForm.addEventListener('submit', (e) => {
         plant_edit.price = dialog_prix.value
         plant_edit.image = dialog_image.value ||  "assets/image/no-image-silhouette-icon-vector.webp"
         edit_id = 0
-
     }
     else{
         const newPlant = {
@@ -321,6 +325,7 @@ addPlantForm.addEventListener('submit', (e) => {
         plant.unshift(newPlant);
         
     }
+    submitbtn.textContent = "Ajouter"
     displayPlants(plant);
     addPlantForm.reset();
     addPlantDialog.close()
