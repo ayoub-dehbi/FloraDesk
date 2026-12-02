@@ -175,6 +175,9 @@ function displayPlants(plantsArray) {
         trashIcon.setAttribute('data-lucide', 'trash-2');
         trashIcon.className = 'h-4 w-4';
         deleteBtn.append(trashIcon, document.createTextNode('Supprimer'));
+        deleteBtn.addEventListener("click",(e)=>{
+            e.preventDefault()
+            delete_plant(plant.id)})
 
         actionsDiv.append(editBtn, deleteBtn);
         footerDiv.append(priceContainer, actionsDiv);
@@ -199,8 +202,14 @@ function edit_plant(id){
     dialog_image.value = plant_edit.image
     submitbtn.textContent = "Modifier"
     addPlantDialog.showModal();
+}
 
-
+function delete_plant(id){
+    if(!confirm('Êtes-vous sûr ?'))
+        return
+    plant = plant.filter(plant => plant.id !== id)
+    displayPlants(plant)
+    
 }
 
 
@@ -290,10 +299,6 @@ addPlantDialog.addEventListener("close",()=>{
     edit_id = 0
 
 })
-
-
-
-
 // form submission
 addPlantForm.addEventListener('submit', (e) => {
     e.preventDefault();
