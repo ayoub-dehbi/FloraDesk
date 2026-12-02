@@ -1,0 +1,287 @@
+
+let plant = []
+// fetch and load plants data
+
+async function fetchPlants() {
+    try {
+        const response = await fetch('script/plants.json');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        const plants = data.plants;
+
+        // console.log("Plants data loaded successfully:", plants);
+        return plants
+
+    } catch (error) {
+        console.error("Could not fetch plants:", error);
+    }
+}
+
+const carts = document.getElementById("carts")
+const dialog = document.getElementById("addPlantDialog")
+
+const openDialogBtn_aside = document.getElementById("openDialogBtn_aside")
+const addPlantDialog = document.getElementById('addPlantDialog');
+const openDialogBtn = document.getElementById('openDialogBtn');
+const openDialogBtnAside = document.getElementById('openDialogBtn_aside');
+const addPlantForm = document.getElementById('dialog_form');
+
+
+// dialog input 
+const dialog_name = document.getElementById("dialog_name")
+const dialog_categorie = document.getElementById("dialog_categorie")
+const dialog_exposition = document.getElementById("dialog_exposition")
+const dialog_quantite = document.getElementById("dialog_quantite")
+const dialog_prix = document.getElementById("dialog_prix")
+const dialog_image = document.getElementById("dialog_image")
+// errer 
+const error_nom = document.getElementById("error_nom")
+const error_categorie = document.getElementById("error_categorie")
+const error_exposition = document.getElementById("error_exposition")
+const error_quantite = document.getElementById("error_quantite")
+const error_prix = document.getElementById("error_prix")
+const error_URL = document.getElementById("error_URL")
+
+
+
+function displayPlants(plantsArray) {
+    if (!carts) return;
+    carts.textContent = "";
+
+    plantsArray.forEach(plant => {
+        // 1. Article (Main Card) - Created fresh inside the loop for each plant
+        const article = document.createElement('article');
+        const imgContainer = document.createElement('div');
+        const img = document.createElement('img');
+        const infoDiv = document.createElement('div');
+        const headerDiv = document.createElement('div');
+        const nameH2 = document.createElement('h2');
+        const categorySpan = document.createElement('span');
+        const hr1 = document.createElement('hr');
+        const detailsGrid = document.createElement('div');
+        const exposureDiv = document.createElement('div');
+        const expTitle = document.createElement('p');
+        const expContent = document.createElement('div');
+        const sunIcon = document.createElement('i');
+        const expText = document.createElement('span');
+        const stockDiv = document.createElement('div');
+        const stockTitle = document.createElement('p');
+        const stockValue = document.createElement('p');
+        const hr2 = document.createElement('hr');
+        const footerDiv = document.createElement('div');
+        const priceContainer = document.createElement('div');
+        const priceP = document.createElement('p');
+        const unitP = document.createElement('p');
+        const actionsDiv = document.createElement('div');
+        const editBtn = document.createElement('button');
+        const editIcon = document.createElement('i');
+        const deleteBtn = document.createElement('button');
+        const trashIcon = document.createElement('i');
+        
+
+
+
+        article.className = 'group w-full max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl';
+
+        // Image
+        imgContainer.className = 'overflow-hidden';
+
+        img.src = plant.image;
+        img.alt = `${plant.name} en pot`;
+        img.className = 'h-48 w-full object-cover';
+
+        imgContainer.appendChild(img);
+        article.appendChild(imgContainer);
+
+        // Information Section 
+        infoDiv.className = 'p-4';
+
+        // Name, Scientific Name, Category
+        headerDiv.className = 'flex items-start justify-between gap-3';
+
+        nameH2.className = 'font-semibold text-stone-900';
+        nameH2.textContent = plant.name;
+
+        categorySpan.className = 'rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800';
+        categorySpan.textContent = plant.category;
+
+        headerDiv.append(nameH2, categorySpan);
+        infoDiv.appendChild(headerDiv);
+
+        //  Separator
+        hr1.className = 'my-4 border-stone-100';
+        infoDiv.appendChild(hr1);
+
+        // Exposure and Stock
+        detailsGrid.className = 'grid grid-cols-2 gap-4';
+
+        // Exposure
+        expTitle.className = 'text-[10px] font-medium uppercase tracking-wide text-stone-400';
+        expTitle.textContent = 'Exposition';
+        expContent.className = 'mt-1 flex items-center gap-2 text-sm text-stone-700';
+        sunIcon.setAttribute('data-lucide', 'sun');
+        sunIcon.className = 'h-4 w-4 text-emerald-800';
+        expText.textContent = plant.exposition;
+        expContent.append(sunIcon, expText);
+        exposureDiv.append(expTitle, expContent);
+
+        // Stock
+        stockTitle.className = 'text-[10px] font-medium uppercase tracking-wide text-stone-400';
+        stockTitle.textContent = 'En stock';
+        stockValue.className = `mt-1 text-sm font-medium ${plant.quantity < 5 ? 'text-red-600' : 'text-stone-700'}`;
+        stockValue.textContent = `${plant.quantity} unités`;
+        stockDiv.append(stockTitle, stockValue);
+
+        detailsGrid.append(exposureDiv, stockDiv);
+        infoDiv.appendChild(detailsGrid);
+
+        // Separator
+        hr2.className = 'my-4 border-stone-100';
+        infoDiv.appendChild(hr2);
+
+        // Price and Buttons
+        footerDiv.className = 'flex items-center justify-between gap-3';
+
+        priceP.className = 'font-semibold text-stone-900';
+        priceP.textContent = `${plant.price} DH`;
+        unitP.className = 'text-xs text-stone-400';
+        unitP.textContent = '/ unité';
+        priceContainer.append(priceP, unitP);
+
+        actionsDiv.className = 'flex items-center gap-2';
+
+        // Modifier Button
+        editBtn.type = 'button';
+        editBtn.setAttribute('aria-label', `Modifier ${plant.name}`);
+        editBtn.className = 'flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50';
+        editIcon.setAttribute('data-lucide', 'pencil');
+        editIcon.className = 'h-4 w-4';
+        editBtn.append(editIcon, document.createTextNode('Modifier'));
+
+        // Supprimer Button
+        deleteBtn.type = 'button';
+        deleteBtn.setAttribute('aria-label', `Supprimer ${plant.name}`);
+        deleteBtn.className = 'flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50';
+        trashIcon.setAttribute('data-lucide', 'trash-2');
+        trashIcon.className = 'h-4 w-4';
+        deleteBtn.append(trashIcon, document.createTextNode('Supprimer'));
+
+        actionsDiv.append(editBtn, deleteBtn);
+        footerDiv.append(priceContainer, actionsDiv);
+        infoDiv.appendChild(footerDiv);
+
+        // attachment
+        article.appendChild(infoDiv);
+        carts.appendChild(article);
+    });
+
+}
+
+
+// function regex(){
+//     let valid = true
+//     error_nom.hidden = true
+//     error_categorie.hidden = true
+//     error_exposition.hidden = true
+//     error_quantite.hidden = true
+//     error_prix.hidden = true
+//     error_URL.hidden = true
+
+//     const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+//     const numberRegex = /^\d+$/;                 
+//     const priceRegex = /^\d+(\.\d{1,2})?/;
+//     // const urlRegex = /^(https?:\/\/.*\.(?:png|jpg|jpeg|webp|svg))$/i;
+//     const urlRegex = /^https?:\/\/(?:[\w-]+\.)+[\w-]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/i;
+
+//     if (!nameRegex.test(dialog_name.value.trim())) {
+//         error_nom.hidden = false
+//         valid = false
+//     }
+
+//     if(!dialog_categorie.value){
+//         error_categorie.hidden = false
+//         valid = false
+//     }
+//     if(!dialog_exposition.value){
+//         error_exposition.hidden = false
+//         valid = false
+//     }
+
+//     if (!numberRegex.test(dialog_quantite.value  )){
+//         error_quantite.hidden = false
+//         valid = false
+//     }
+
+        
+//     if (!priceRegex.test(dialog_prix.value )){
+//         error_prix.hidden = false
+//         valid = false
+//     }
+    
+//     if (dialog_image.value.trim() !== "" && !urlRegex.test(dialog_image.value.trim())) {
+//         error_URL.hidden = false
+//         valid = false
+//     }
+//     return valid
+// }
+
+async function init() {
+    plant = await fetchPlants();
+    console.log("Plant variable updated:", plant);
+    displayPlants(plant)
+
+}
+init()
+
+
+
+// Open the dialog
+openDialogBtn.addEventListener('click', () => {
+    error_nom.hidden = true
+    error_categorie.hidden = true
+    error_exposition.hidden = true
+    error_quantite.hidden = true
+    error_prix.hidden = true
+    error_URL.hidden = true
+    addPlantDialog.showModal();
+});
+
+openDialogBtnAside.addEventListener('click', () => {
+    error_nom.hidden = true
+    error_categorie.hidden = true
+    error_exposition.hidden = true
+    error_quantite.hidden = true
+    error_prix.hidden = true
+    error_URL.hidden = true
+    addPlantDialog.showModal();
+});
+
+
+
+
+// form submission
+// addPlantForm.addEventListener('submit', (e) => {
+//     e.preventDefault();
+
+//     if(!regex()){
+//         return
+//     }
+//     const newPlant = {
+//         id: 'plt-' + Date.now(),
+//         name: dialog_name.value,
+//         scientificName: 'N/A',
+//         category: dialog_categorie.value,
+//         exposition: dialog_exposition.value ,
+//         watering: 'Modéré',
+//         quantity: dialog_quantite.value ,
+//         price: dialog_prix.value,
+//         image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
+//     };
+
+//     plant.unshift(newPlant);
+//     displayPlants(plant);
+//     addPlantForm.reset();
+//     addPlantDialog.close()
+// });
