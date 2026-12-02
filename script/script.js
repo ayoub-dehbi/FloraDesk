@@ -19,8 +19,31 @@ async function fetchPlants() {
     }
 }
 
-
 const carts = document.getElementById("carts")
+const dialog = document.getElementById("addPlantDialog")
+
+const openDialogBtn_aside = document.getElementById("openDialogBtn_aside")
+const addPlantDialog = document.getElementById('addPlantDialog');
+const openDialogBtn = document.getElementById('openDialogBtn');
+const openDialogBtnAside = document.getElementById('openDialogBtn_aside');
+const addPlantForm = document.getElementById('dialog_form');
+
+
+// dialog input 
+const dialog_name = document.getElementById("dialog_name")
+const dialog_categorie = document.getElementById("dialog_categorie")
+const dialog_exposition = document.getElementById("dialog_exposition")
+const dialog_quantite = document.getElementById("dialog_quantite")
+const dialog_prix = document.getElementById("dialog_prix")
+const dialog_image = document.getElementById("dialog_image")
+// errer 
+const error_nom = document.getElementById("error_nom")
+const error_categorie = document.getElementById("error_categorie")
+const error_exposition = document.getElementById("error_exposition")
+const error_quantite = document.getElementById("error_quantite")
+const error_prix = document.getElementById("error_prix")
+const error_URL = document.getElementById("error_URL")
+
 
 
 function displayPlants(plantsArray) {
@@ -34,9 +57,7 @@ function displayPlants(plantsArray) {
         const img = document.createElement('img');
         const infoDiv = document.createElement('div');
         const headerDiv = document.createElement('div');
-        const nameGroup = document.createElement('div');
         const nameH2 = document.createElement('h2');
-        const sciNameP = document.createElement('p');
         const categorySpan = document.createElement('span');
         const hr1 = document.createElement('hr');
         const detailsGrid = document.createElement('div');
@@ -64,7 +85,7 @@ function displayPlants(plantsArray) {
 
         article.className = 'group w-full max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl';
 
-        // 2. Image Section
+        // Image
         imgContainer.className = 'overflow-hidden';
 
         img.src = plant.image;
@@ -74,29 +95,26 @@ function displayPlants(plantsArray) {
         imgContainer.appendChild(img);
         article.appendChild(imgContainer);
 
-        // 3. Information Section (p-4)
+        // Information Section 
         infoDiv.className = 'p-4';
 
-        // 3.1 Header (Name, Scientific Name, Category)
+        // Name, Scientific Name, Category
         headerDiv.className = 'flex items-start justify-between gap-3';
 
         nameH2.className = 'font-semibold text-stone-900';
         nameH2.textContent = plant.name;
-        sciNameP.className = 'mt-1 text-sm italic text-stone-500';
-        sciNameP.textContent = plant.scientificName;
-        nameGroup.append(nameH2, sciNameP);
 
         categorySpan.className = 'rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800';
         categorySpan.textContent = plant.category;
 
-        headerDiv.append(nameGroup, categorySpan);
+        headerDiv.append(nameH2, categorySpan);
         infoDiv.appendChild(headerDiv);
 
-        // 3.2 First Separator
+        //  Separator
         hr1.className = 'my-4 border-stone-100';
         infoDiv.appendChild(hr1);
 
-        // 3.3 Details Grid (Exposure and Stock)
+        // Exposure and Stock
         detailsGrid.className = 'grid grid-cols-2 gap-4';
 
         // Exposure
@@ -119,11 +137,11 @@ function displayPlants(plantsArray) {
         detailsGrid.append(exposureDiv, stockDiv);
         infoDiv.appendChild(detailsGrid);
 
-        // 3.4 Second Separator
+        // Separator
         hr2.className = 'my-4 border-stone-100';
         infoDiv.appendChild(hr2);
 
-        // 3.5 Footer (Price and Buttons)
+        // Price and Buttons
         footerDiv.className = 'flex items-center justify-between gap-3';
 
         priceP.className = 'font-semibold text-stone-900';
@@ -154,22 +172,116 @@ function displayPlants(plantsArray) {
         footerDiv.append(priceContainer, actionsDiv);
         infoDiv.appendChild(footerDiv);
 
-        // Final attachment
+        // attachment
         article.appendChild(infoDiv);
         carts.appendChild(article);
     });
 
-    // Refresh Lucide Icons
-    if (window.lucide) {
-        window.lucide.createIcons();
-    }
 }
 
 
+// function regex(){
+//     let valid = true
+//     error_nom.hidden = true
+//     error_categorie.hidden = true
+//     error_exposition.hidden = true
+//     error_quantite.hidden = true
+//     error_prix.hidden = true
+//     error_URL.hidden = true
+
+//     const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+//     const numberRegex = /^\d+$/;                 
+//     const priceRegex = /^\d+(\.\d{1,2})?/;
+//     // const urlRegex = /^(https?:\/\/.*\.(?:png|jpg|jpeg|webp|svg))$/i;
+//     const urlRegex = /^https?:\/\/(?:[\w-]+\.)+[\w-]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/i;
+
+//     if (!nameRegex.test(dialog_name.value.trim())) {
+//         error_nom.hidden = false
+//         valid = false
+//     }
+
+//     if(!dialog_categorie.value){
+//         error_categorie.hidden = false
+//         valid = false
+//     }
+//     if(!dialog_exposition.value){
+//         error_exposition.hidden = false
+//         valid = false
+//     }
+
+//     if (!numberRegex.test(dialog_quantite.value  )){
+//         error_quantite.hidden = false
+//         valid = false
+//     }
+
+        
+//     if (!priceRegex.test(dialog_prix.value )){
+//         error_prix.hidden = false
+//         valid = false
+//     }
+    
+//     if (dialog_image.value.trim() !== "" && !urlRegex.test(dialog_image.value.trim())) {
+//         error_URL.hidden = false
+//         valid = false
+//     }
+//     return valid
+// }
 
 async function init() {
     plant = await fetchPlants();
     console.log("Plant variable updated:", plant);
     displayPlants(plant)
+
 }
 init()
+
+
+
+// Open the dialog
+openDialogBtn.addEventListener('click', () => {
+    error_nom.hidden = true
+    error_categorie.hidden = true
+    error_exposition.hidden = true
+    error_quantite.hidden = true
+    error_prix.hidden = true
+    error_URL.hidden = true
+    addPlantDialog.showModal();
+});
+
+openDialogBtnAside.addEventListener('click', () => {
+    error_nom.hidden = true
+    error_categorie.hidden = true
+    error_exposition.hidden = true
+    error_quantite.hidden = true
+    error_prix.hidden = true
+    error_URL.hidden = true
+    addPlantDialog.showModal();
+});
+
+
+
+
+// form submission
+// addPlantForm.addEventListener('submit', (e) => {
+//     e.preventDefault();
+
+//     if(!regex()){
+//         return
+//     }
+//     const newPlant = {
+//         id: 'plt-' + Date.now(),
+//         name: dialog_name.value,
+//         scientificName: 'N/A',
+//         category: dialog_categorie.value,
+//         exposition: dialog_exposition.value ,
+//         watering: 'Modéré',
+//         quantity: dialog_quantite.value ,
+//         price: dialog_prix.value,
+//         image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
+//     };
+
+//     plant.unshift(newPlant);
+//     displayPlants(plant);
+//     addPlantForm.reset();
+//     addPlantDialog.close()
+// });
