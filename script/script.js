@@ -262,26 +262,23 @@ openDialogBtnAside.addEventListener('click', () => {
 
 
 // form submission
-// addPlantForm.addEventListener('submit', (e) => {
-//     e.preventDefault();
+addPlantForm.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-//     if(!regex()){
-//         return
-//     }
-//     const newPlant = {
-//         id: 'plt-' + Date.now(),
-//         name: dialog_name.value,
-//         scientificName: 'N/A',
-//         category: dialog_categorie.value,
-//         exposition: dialog_exposition.value ,
-//         watering: 'Modéré',
-//         quantity: dialog_quantite.value ,
-//         price: dialog_prix.value,
-//         image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
-//     };
+    const newPlant = {
+        id: 'plt-' + Date.now(),
+        name: dialog_name.value,
+        scientificName: 'N/A',
+        category: dialog_categorie.value,
+        exposition: dialog_exposition.value ,
+        watering: 'Modéré',
+        quantity: dialog_quantite.value ,
+        price: dialog_prix.value,
+        image: dialog_image.value || 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80'
+    };
 
-//     plant.unshift(newPlant);
-//     displayPlants(plant);
-//     addPlantForm.reset();
-//     addPlantDialog.close()
-// });
+    plant.unshift(newPlant);
+    displayPlants(plant);
+    addPlantForm.reset();
+    addPlantDialog.close()
+});
