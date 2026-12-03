@@ -8,7 +8,7 @@
     <script type="module" src="script/script.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
-  <body class="sm:ml-24 md:ml-64 ml-0 bg-gray-200 grid">
+  <body class="sm:ml-24 md:ml-64 ml-0 bg-gray-200 grid justify-center">
     <!-- said bar -->
     <aside
       class="sm:flex sm:w-24 fixed left-0 hidden flex-col justify-between h-screen md:w-64 bg-emerald-950 p-6 text-white"
@@ -89,7 +89,7 @@
       </a>
     </section>
     <!-- main content -->
-    <section class="flex h-12 items-center justify-center bg-white">
+    <section class="flex  h-12 items-center justify-center bg-white ">
       <h3
         class="sm:hidden mx-2 text-white flex items-center justify-center bg-emerald-700 h-11 w-11 rounded-lg text-lg"
       >
@@ -98,7 +98,7 @@
       <h3 class="text-green-800 font-bold text-2xl">FloraDesk</h3>
     </section>
     <section
-      class="grid grid-cols-1 gap-5 px-6 py-4 md:grid-cols-2 items-center"
+      class="grid grid-cols-1 gap-5 px-6 py-4 md:grid-cols-2 items-center max-w-screen-xl"
     >
       <div>
         <p class="font-semibold text-lg text-emerald-700">Aperçu du jour</p>
@@ -108,7 +108,7 @@
       </div>
       <button
         id="openDialogBtn"
-        class="flex items-center justify-center gap-2 rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-700"
+        class="flex ml-auto items-center justify-center gap-2 rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white md:w-50 hover:bg-emerald-700"
       >
         <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
         Ajouter une plante
@@ -117,7 +117,7 @@
 
     <!-- kpis -->
     <section
-      class="grid grid-cols-1 xl:grid-cols-2 items-center justify-center"
+      class="grid grid-cols-1 xl:grid-cols-2 items-center justify-center max-w-screen-xl"
     >
       <div class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center">
         <div
@@ -177,11 +177,13 @@
         <input
           id="weatherCity"
           type="text"
-          value="Agadir"
-          placeholder="Ex. Agadir"
-          required
+          value="Youssoufia"
+          list="city-options"
+          placeholder="Ex. Youssoufia"
+
           class="h-9 min-w-0 flex-1 rounded-lg border border-white/30 bg-white/10 px-3 text-sm text-white placeholder:text-white/60"
         />
+        <datalist id="city-options"></datalist>
 
         <button
           type="submit"
@@ -236,7 +238,7 @@
 
     <!-- sercch filter sort -->
 
-    <section class="flex flex-col px-6 py-4 gap-3">
+    <section class="flex flex-col px-6 py-4 gap-3 max-w-screen-xl">
       <div class=" flex justify-between items-center">
         <div>
           <p class="font-normal text-base text-gray-600">Votre catalogue</p>
