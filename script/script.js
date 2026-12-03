@@ -63,6 +63,7 @@ const rain = document.getElementById("rain");
 const wind = document.getElementById("wind");
 const adviceCity = document.getElementById("adviceCity");
 const advice = document.getElementById("advice");
+const cityList = document.getElementById("city-options");
 
 function displayPlants(plantsArray) {
   if (!carts) return;
@@ -289,11 +290,91 @@ function kpis() {
     }, 0) + " DH";
 }
 
+async function getweater(city) {
+  city = city.trim();
+  console.log(city);
 
+  if (!city) {
+    statusMessage.textContent = "Saisissez le nom d’une ville.";
+    return;
+  }
+  statusMessage.textContent = "Chargement de la météo…";
+  try {
+    const geocodingResponse = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json&countryCode=MA`,
+    );
+    const geocodingData = await geocodingResponse.json();
+    const place = geocodingData.results?.[0];
+    console.log(place);
+
+    const weatherResponse = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`,
+    );
+    const weatherData = await weatherResponse.json();
+    const current = weatherData.current;
+
+    adviceCity.textContent = place.name;
+    temperature.textContent = Math.round(current.temperature_2m);
+    wind.textContent = (current.wind_speed_10m) + " km/h";
+    rain.textContent = `${current.precipitation} mm`;
+    console.log(current);
+
+    if (current.precipitation > 0) {
+      advice.textContent = "Risque de pluie : réduisez l’arrosage extérieur.";
+    } else if (current.temperature_2m >= 30) {
+      advice.textContent =
+        "Forte chaleur : surveillez l’hydratation des plantes.";
+    } else {
+      advice.textContent =
+        "Conditions douces : maintenez un arrosage régulier.";
+    }
+    statusMessage.textContent = "Météo actualisée.";
+  } catch (error) {
+    statusMessage.textContent = error.message;
+    console.error("Erreur réseau :", error);
+  }
+}
+
+async function cities(city) {
+  let search = city.trim();
+  cityList.textContent = "";
+  console.log(search);
+  if (search.length == 0)
+    statusMessage.textContent = "Saisissez le nom d’une ville.";
+
+  try {
+    const response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(search)}&count=10&language=fr&format=json&countryCode=MA`,
+    );
+    if (!response.ok) {
+      throw new Error("La recherche des villes a échoué.");
+    }
+    const data = await response.json();
+
+    const results = data.results ;
+
+    console.log("Résultats :", results);
+
+    results.forEach((place) => {
+      const option = document.createElement("option");
+      option.value = place.name;
+      cityList.appendChild(option);
+    });
+
+    console.log("test", data);
+  } catch {}
+}
 async function init() {
   plant = await fetchPlants();
 
   getweater(cityInput.value);
+  cityInput.addEventListener("input", () => {
+    cities(cityInput.value);
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    getweater(cityInput.value);
+  });
 
   displayPlants(plant);
   kpis();
