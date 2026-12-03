@@ -130,7 +130,7 @@
           </div>
           <div>
             <p class="text-gray-600">Références</p>
-            <h3 class="text-green-800 font-bold text-lg">24</h3>
+            <h3 id="References" class="text-green-800 font-bold text-lg">0</h3>
             <p class="text-gray-600">plantes différentes</p>
           </div>
         </div>
@@ -143,7 +143,7 @@
           </div>
           <div>
             <p class="text-gray-600">Quantité totale</p>
-            <h3 class="text-green-800 font-bold text-lg">1286</h3>
+            <h3 id="Quantite_totale" class="text-green-800 font-bold text-lg">0</h3>
             <p class="text-gray-600">unités en stock</p>
           </div>
         </div>
@@ -156,80 +156,104 @@
           </div>
           <div>
             <p class="text-gray-600">Valeur du stock</p>
-            <h3 class="text-green-800 font-bold text-lg">18 450 DH</h3>
+            <h3 id="Valeur_du_stock" class="text-green-800 font-bold text-lg">0</h3>
             <p class="text-gray-600">valeur estimée</p>
           </div>
         </div>
       </div>
 
       <!-- meteo -->
-      <div class="grid gap-3 rounded-xl bg-emerald-800 m-6 p-4">
-        <div class="flex items-center gap-8">
-          <div class="flex-1">
-            <p class="text-sm font-medium text-white/75 mb-2">Météo locale</p>
-            <input
-              class="px-3 h-9 w-full border border-gray-400 rounded-lg text-white"
-              type="text"
-              placeholder="Youssufia"
-            />
-          </div>
-          <p class="text-white text-2xl">24°</p>
-        </div>
-        <hr class="text-white/75" />
-        <div class="grid grid-cols-2">
-          <div class="flex items-center gap-2">
-            <i
-              data-lucide="wind"
-              class="h-5 w-5 shrink-0 text-white/75"
-              aria-hidden="true"
-            ></i>
-            <p class="font-normal text-white/75">
-              Vent<br /><span class="font-medium text-white/75">12 km/h</span>
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <i
-              data-lucide="droplet"
-              class="h-5 w-5 shrink-0 text-white/75"
-              aria-hidden="true"
-            ></i>
-            <p class="font-normal text-white/75">
-              Précipitations<br /><span class="font-medium text-white/75"
-                >0 mm</span
-              >
-            </p>
-          </div>
-        </div>
-        <hr class="text-white/75" />
-        <div class="flex items-center gap-3 bg-white/10 rounded-lg p-2">
-          <i
-            data-lucide="sun"
-            class="mt-0.5 h-5 w-5 shrink-0 text-white/80"
-            aria-hidden="true"
-          ></i>
-          <p class="font-normal text-white/75">
-            Conseil pour Agadir<br /><span class="font-medium text-white/75"
-              >Conditions douces : maintenez un arrosage régulier.</span
-            >
+
+
+       <div class="m-6 grid gap-4 rounded-xl bg-emerald-800 p-4 text-white">
+
+  <div class="flex items-center gap-4">
+    <div class="flex-1">
+      <p class="mb-2 text-sm font-medium text-white/75">Météo locale</p>
+
+      <form id="weatherForm" class="flex gap-2">
+        <label for="weatherCity" class="sr-only">Nom de la ville</label>
+
+        <input
+          id="weatherCity"
+          type="text"
+          value="Agadir"
+          placeholder="Ex. Agadir"
+          required
+          class="h-9 min-w-0 flex-1 rounded-lg border border-white/30 bg-white/10 px-3 text-sm text-white placeholder:text-white/60"
+        />
+
+        <button
+          type="submit"
+          id="weatherButton"
+          class="rounded-lg bg-white px-3 text-sm font-medium text-emerald-900 hover:bg-emerald-50"
+        >
+          Voir
+        </button>
+      </form>
+
+      <p id="weatherStatus" class="mt-2 text-xs text-white/75" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="shrink-0 text-2xl font-bold">
+      <span id="temperature">--</span>°
+    </p>
+  </div>
+
+  <hr class="border-white/20" />
+
+  <div class="grid grid-cols-2 gap-3">
+    <div class="flex items-center gap-2">
+      <i data-lucide="wind" class="h-5 w-5 text-white/75" aria-hidden="true"></i>
+      <p class="text-sm text-white/75">
+        Vent<br />
+        <span id="wind" class="font-medium text-white">-- km/h</span>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <i data-lucide="droplet" class="h-5 w-5 text-white/75" aria-hidden="true"></i>
+      <p class="text-sm text-white/75">
+        Précipitations<br />
+        <span id="rain" class="font-medium text-white">-- mm</span>
+      </p>
+    </div>
+  </div>
+
+  <hr class="border-white/20" />
+
+  <div class="flex items-center gap-3 rounded-lg bg-white/10 p-3">
+    <i data-lucide="sun" class="h-5 w-5 text-white/80" aria-hidden="true"></i>
+    <p class="text-sm text-white/75">
+      Conseil pour <span id="adviceCity" class="font-medium text-white">Agadir</span><br />
+      <span id="advice">Chargement de la météo…</span>
+    </p>
+  </div>
+
+</div>
+
+    </section>
+
+    <!-- sercch filter sort -->
+
+    <section class="flex flex-col px-6 py-4 gap-3">
+      <div class=" flex justify-between items-center">
+        <div>
+          <p class="font-normal text-base text-gray-600">Votre catalogue</p>
+          <h3 class="text-green-800 font-bold text-2xl">
+            Inventaire des plantes
+          </h3>
+          <p class="font-normal text-base text-gray-600">
+            Gérez vos références, les quantités et les prix.
           </p>
         </div>
-      </div>
-    </section>
-    <section class="flex flex-col px-6 py-4 gap-3">
-      <div>
-        <p class="font-normal text-base text-gray-600">Votre catalogue</p>
-        <h3 class="text-green-800 font-bold text-2xl">
-          Inventaire des plantes
-        </h3>
-        <p class="font-normal text-base text-gray-600">
-          Gérez vos références, les quantités et les prix.
-        </p>
+        <p id="total_affiche" class="flex items-center justify-center font-normal text-base text-gray-600 bg-emerald-50 rounded-2xl w-40 h-9 px-2 py-1" >3 plantes affichées</p>
       </div>
       <div
         class="grid grid-cols-1 lg:grid-cols-2 rounded-lg border border-gray-400 gap-2 px-6 py-4"
       >
         <label for="">
-          <p>recharge</p>
+          <p>Recharge</p>
           <input
             class="w-full h-9 p-2 border border-gray-300 rounded-lg bg-gray-100"
             type="text"
