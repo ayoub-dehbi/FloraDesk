@@ -13,6 +13,7 @@ async function fetchPlants() {
     const plants = data.plants;
 
     console.log("Plants data loaded successfully:", plants);
+
     return plants;
   } catch (error) {
     console.error("Could not fetch plants:", error);
@@ -64,6 +65,11 @@ const wind = document.getElementById("wind");
 const adviceCity = document.getElementById("adviceCity");
 const advice = document.getElementById("advice");
 const cityList = document.getElementById("city-options");
+
+
+const Recharge = document.getElementById("Recharge");
+const Categorie = document.getElementById("Categorie");
+const trier = document.getElementById("trier");
 
 function displayPlants(plantsArray) {
   if (!carts) return;
@@ -292,7 +298,6 @@ function kpis() {
 
 async function getweater(city) {
   city = city.trim();
-  console.log(city);
 
   if (!city) {
     statusMessage.textContent = "Saisissez le nom d’une ville.";
@@ -305,7 +310,6 @@ async function getweater(city) {
     );
     const geocodingData = await geocodingResponse.json();
     const place = geocodingData.results?.[0];
-    console.log(place);
 
     const weatherResponse = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`,
@@ -317,7 +321,6 @@ async function getweater(city) {
     temperature.textContent = Math.round(current.temperature_2m);
     wind.textContent = (current.wind_speed_10m) + " km/h";
     rain.textContent = `${current.precipitation} mm`;
-    console.log(current);
 
     if (current.precipitation > 0) {
       advice.textContent = "Risque de pluie : réduisez l’arrosage extérieur.";
@@ -364,6 +367,44 @@ async function cities(city) {
     console.log("test", data);
   } catch {}
 }
+
+
+// Rechercher filtrer trier
+function Rechercher_filtrer_trier(){
+    // Recharge
+    const search = Recharge.value.toLowerCase().trim()
+    let filter_resulte = plant.filter((plant) => { return plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search) })
+
+    // filter
+    filter_resulte = filter_resulte.filter(plant => plant.category.includes(Categorie.value))
+
+    // trier
+    filter_resulte.sort((a, b) => {
+    switch (trier.value) {
+        case "price-desc":
+            return a.price - b.price;
+        case "price-asc":
+            return b.price - a.price;
+        case "quantity-desc":
+            return a.quantity - b.quantity;
+        case "quantity-asc":
+            return b.quantity - a.quantity;
+        case "name-asc":
+            return a.name.localeCompare(b.name);
+        case "name-desc":
+            return b.name.localeCompare(a.name);
+        default:
+            break;
+    }
+});
+
+    displayPlants(filter_resulte)
+}
+
+Recharge.addEventListener("input",Rechercher_filtrer_trier)
+Categorie.addEventListener("change",Rechercher_filtrer_trier)
+trier.addEventListener("input",Rechercher_filtrer_trier)
+
 async function init() {
   plant = await fetchPlants();
 
@@ -421,8 +462,8 @@ addPlantForm.addEventListener("submit", (e) => {
     plant_edit.name = dialog_name.value;
     plant_edit.category = dialog_categorie.value;
     plant_edit.exposition = dialog_exposition.value;
-    plant_edit.quantity = dialog_quantite.value;
-    plant_edit.price = dialog_prix.value;
+    plant_edit.quantity = Number(dialog_quantite.value);
+    plant_edit.price = Number(dialog_prix.value);
     plant_edit.image =
       dialog_image.value || "assets/image/no-image-silhouette-icon-vector.webp";
     edit_id = 0;
@@ -434,8 +475,8 @@ addPlantForm.addEventListener("submit", (e) => {
       category: dialog_categorie.value,
       exposition: dialog_exposition.value,
       watering: "Modéré",
-      quantity: dialog_quantite.value,
-      price: dialog_prix.value,
+      quantity: Number(dialog_quantite.value),
+      price: Number(dialog_prix.value),
       image:
         dialog_image.value ||
         "assets/image/no-image-silhouette-icon-vector.webp",
