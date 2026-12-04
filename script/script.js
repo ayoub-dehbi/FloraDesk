@@ -1,34 +1,21 @@
 let plant = [];
 let edit_id = 0;
 let plant_edit;
-// fetch and load plants data
-
-async function fetchPlants() {
-  try {
-    const response = await fetch("script/plants.json");
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const data = await response.json();
-    const plants = data.plants;
-
-    console.log("Plants data loaded successfully:", plants);
-
-    return plants;
-  } catch (error) {
-    console.error("Could not fetch plants:", error);
-  }
-}
 
 const carts = document.getElementById("carts");
-
-// const openDialogBtn_aside = document.getElementById("openDialogBtn_aside")
+const total_affiche = document.getElementById("total_affiche");
 
 const dialog = document.getElementById("addPlantDialog");
 const addPlantDialog = document.getElementById("addPlantDialog");
 const openDialogBtn = document.getElementById("openDialogBtn");
+const openDialogBtnMain = document.getElementById("openDialogBtnMain");
 const openDialogBtnAside = document.getElementById("openDialogBtn_aside");
+const floatingAddPlantBtn = document.getElementById("floatingAddPlantBtn");
 const addPlantForm = document.getElementById("dialog_form");
+
+// nav link
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("#dashboard, #carts, #weather");
 
 // dialog input
 const dialog_name = document.getElementById("dialog_name");
@@ -49,6 +36,7 @@ const error_URL = document.getElementById("error_URL");
 const References = document.getElementById("References");
 const Quantite_totale = document.getElementById("Quantite_totale");
 const Valeur_du_stock = document.getElementById("Valeur_du_stock");
+const Stock_critique = document.getElementById("Stock_critique");
 
 // dialog submit button
 const submitbtn = document.getElementById("submitbtn");
@@ -66,17 +54,54 @@ const adviceCity = document.getElementById("adviceCity");
 const advice = document.getElementById("advice");
 const cityList = document.getElementById("city-options");
 
-
 const Recharge = document.getElementById("Recharge");
 const Categorie = document.getElementById("Categorie");
 const trier = document.getElementById("trier");
 
+// message
+const resultat = document.getElementById("resultat");
+const plante = document.getElementById("plante");
+const Chargement = document.getElementById("Chargement");
+
+
+
+
+
+
+// fetch and load plants data
+async function fetchPlants() {
+  try {
+    Chargement.hidden = false;
+    const response = await fetch("script/plants.json");
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+    const plants = data.plants;
+
+    console.log("Plants data loaded successfully:", plants);
+
+    Chargement.hidden = true;
+    return plants;
+  } catch (error) {
+    console.error("Could not fetch plants:", error);
+  }
+}
+// display plants
 function displayPlants(plantsArray) {
   if (!carts) return;
   carts.textContent = "";
 
+  if (plantsArray.length == 0) {
+    total_affiche.textContent = "0 plante affichée";
+    plante.hidden = false;
+
+    return;
+  } else plante.hidden = true;
+  total_affiche.textContent = plantsArray.length + " plantes affichées";
+
   plantsArray.forEach((plant) => {
-    // 1. Article (Main Card) - Created fresh inside the loop for each plant
+    // Article (Main Card) - Created fresh inside the loop for each plant
     const article = document.createElement("article");
     const imgContainer = document.createElement("div");
     const img = document.createElement("img");
@@ -105,7 +130,7 @@ function displayPlants(plantsArray) {
     const deleteBtn = document.createElement("button");
     const trashIcon = document.createElement("i");
 
-    article.className = `group w-full max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 ${plant.quantity < 5 ? "hover:border-red-400" : "hover:border-emerald-400"} hover:border-emerald-400 hover:shadow-xl`;
+    article.className = `group w-full z-0 max-w-sm overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 ${plant.quantity < 5 ? "hover:border-red-400" : "hover:border-emerald-400"} hover:border-emerald-400 hover:shadow-xl`;
 
     // Image
     imgContainer.className = "overflow-hidden";
@@ -156,7 +181,7 @@ function displayPlants(plantsArray) {
     stockTitle.className =
       "text-[10px] font-medium uppercase tracking-wide text-stone-400";
     stockTitle.textContent = "En stock";
-    stockValue.className = `mt-1 text-sm font-medium ${plant.quantity < 5 ? "text-red-600" : "text-stone-700"}`;
+    stockValue.className = `mt-1 text-sm font-medium ${plant.quantity < 5 ? "text-red-600 bg-red-200 px-2 py-1 w-fit rounded-xl " : "text-stone-700"}`;
     stockValue.textContent = `${plant.quantity} unités`;
     stockDiv.append(stockTitle, stockValue);
 
@@ -182,7 +207,7 @@ function displayPlants(plantsArray) {
     editBtn.type = "button";
     editBtn.setAttribute("aria-label", `Modifier ${plant.name}`);
     editBtn.className =
-      "flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50";
+      "flex items-center gap-1.5 cursor-pointer rounded-lg px-2 py-2 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50";
     editIcon.setAttribute("data-lucide", "pencil");
     editIcon.className = "h-4 w-4";
     editBtn.append(editIcon, document.createTextNode("Modifier"));
@@ -195,7 +220,7 @@ function displayPlants(plantsArray) {
     deleteBtn.type = "button";
     deleteBtn.setAttribute("aria-label", `Supprimer ${plant.name}`);
     deleteBtn.className =
-      "flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50";
+      "flex items-center gap-1.5 cursor-pointer rounded-lg px-2 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50";
     trashIcon.setAttribute("data-lucide", "trash-2");
     trashIcon.className = "h-4 w-4";
     deleteBtn.append(trashIcon, document.createTextNode("Supprimer"));
@@ -213,7 +238,7 @@ function displayPlants(plantsArray) {
     carts.appendChild(article);
   });
 }
-
+//  edit plants
 function edit_plant(id) {
   edit_id = id;
   plant_edit = plant.find((plant) => plant.id == id);
@@ -227,14 +252,15 @@ function edit_plant(id) {
   submitbtn.textContent = "Modifier";
   addPlantDialog.showModal();
 }
-
+//  delet plants
 function delete_plant(id) {
   if (!confirm("Êtes-vous sûr ?")) return;
   plant = plant.filter((plant) => plant.id !== id);
+    localStorage.setItem("plants",JSON.stringify(plant))
   displayPlants(plant);
   kpis();
 }
-
+// regex
 function regex() {
   let valid = true;
   error_nom.hidden = true;
@@ -284,9 +310,9 @@ function regex() {
   }
   return valid;
 }
-
+// kpis
 function kpis() {
-  References.textContent = plant.length;
+  References.textContent = plant.filter((plant) => plant.quantity > 0).length;
   Quantite_totale.textContent = plant.reduce((total, plant) => {
     return total + Number(plant.quantity);
   }, 0);
@@ -294,8 +320,11 @@ function kpis() {
     plant.reduce((total, plant) => {
       return total + Number(plant.quantity) * Number(plant.price);
     }, 0) + " DH";
+  Stock_critique.textContent = plant.filter(
+    (plant) => plant.quantity <= 5,
+  ).length;
 }
-
+// weater
 async function getweater(city) {
   city = city.trim();
 
@@ -319,7 +348,7 @@ async function getweater(city) {
 
     adviceCity.textContent = place.name;
     temperature.textContent = Math.round(current.temperature_2m);
-    wind.textContent = (current.wind_speed_10m) + " km/h";
+    wind.textContent = current.wind_speed_10m + " km/h";
     rain.textContent = `${current.precipitation} mm`;
 
     if (current.precipitation > 0) {
@@ -337,7 +366,7 @@ async function getweater(city) {
     console.error("Erreur réseau :", error);
   }
 }
-
+// cities
 async function cities(city) {
   let search = city.trim();
   cityList.textContent = "";
@@ -354,7 +383,7 @@ async function cities(city) {
     }
     const data = await response.json();
 
-    const results = data.results ;
+    const results = data.results;
 
     console.log("Résultats :", results);
 
@@ -368,47 +397,62 @@ async function cities(city) {
   } catch {}
 }
 
-
 // Rechercher filtrer trier
-function Rechercher_filtrer_trier(){
-    // Recharge
-    const search = Recharge.value.toLowerCase().trim()
-    let filter_resulte = plant.filter((plant) => { return plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search) })
+function Rechercher_filtrer_trier() {
+  // Recharge
+  const search = Recharge.value.toLowerCase().trim();
+  let filter_resulte = plant.filter((plant) => {
+    return (
+      plant.name.toLowerCase().includes(search) ||
+      plant.scientificName.toLowerCase().includes(search)
+    );
+  });
 
-    // filter
-    filter_resulte = filter_resulte.filter(plant => plant.category.includes(Categorie.value))
+  // filter
+  filter_resulte = filter_resulte.filter((plant) =>
+    plant.category.includes(Categorie.value),
+  );
 
-    // trier
-    filter_resulte.sort((a, b) => {
+  // trier
+  filter_resulte.sort((a, b) => {
     switch (trier.value) {
-        case "price-desc":
-            return a.price - b.price;
-        case "price-asc":
-            return b.price - a.price;
-        case "quantity-desc":
-            return a.quantity - b.quantity;
-        case "quantity-asc":
-            return b.quantity - a.quantity;
-        case "name-asc":
-            return a.name.localeCompare(b.name);
-        case "name-desc":
-            return b.name.localeCompare(a.name);
-        default:
-            break;
+      case "price-desc":
+        return a.price - b.price;
+      case "price-asc":
+        return b.price - a.price;
+      case "quantity-desc":
+        return a.quantity - b.quantity;
+      case "quantity-asc":
+        return b.quantity - a.quantity;
+      case "name-asc":
+        return a.name.localeCompare(b.name);
+      case "name-desc":
+        return b.name.localeCompare(a.name);
+      default:
+        break;
     }
-});
+  });
 
-    displayPlants(filter_resulte)
+  displayPlants(filter_resulte);
+  if (filter_resulte.length == 0) {
+    resultat.hidden = false;
+    plante.hidden = true;
+  } else resultat.hidden = true;
 }
 
-Recharge.addEventListener("input",Rechercher_filtrer_trier)
-Categorie.addEventListener("change",Rechercher_filtrer_trier)
-trier.addEventListener("input",Rechercher_filtrer_trier)
-
 async function init() {
-  plant = await fetchPlants();
+// localStorage
+  if (!localStorage.getItem("plants")){
+    plant = await fetchPlants();
+    localStorage.setItem("plants",JSON.stringify(plant))
+  }else{
 
+    plant = JSON.parse(localStorage.getItem("plants"))
+  }
+  console.log("plant" ,plant);
+  
   getweater(cityInput.value);
+
   cityInput.addEventListener("input", () => {
     cities(cityInput.value);
   });
@@ -417,76 +461,110 @@ async function init() {
     getweater(cityInput.value);
   });
 
+  function setActive(id) {
+    navLinks.forEach((link) => {
+      link.classList.remove("bg-white/20");
+
+      if (link.getAttribute("href") === `#${id}`) {
+        link.classList.add("bg-white/20");
+      }
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const id = link.getAttribute("href").slice(1);
+      setActive(id);
+    });
+  });
+
+  window.addEventListener("scroll", () => {
+    sections.forEach((section) => {
+      if (window.scrollY >= section.offsetTop - 200) {
+        setActive(section.id);
+      }
+    });
+  });
+
+  function open_dialog() {
+    error_nom.hidden = true;
+    error_categorie.hidden = true;
+    error_exposition.hidden = true;
+    error_quantite.hidden = true;
+    error_prix.hidden = true;
+    error_URL.hidden = true;
+    addPlantDialog.showModal();
+    document.body.classList.add("overflow-hidden");
+  }
+
+  // Open the dialog
+  floatingAddPlantBtn.addEventListener("click", () => {
+    open_dialog();
+  });
+  openDialogBtn.addEventListener("click", () => {
+    open_dialog();
+  });
+  openDialogBtnMain.addEventListener("click", () => {
+    open_dialog();
+  });
+
+  openDialogBtnAside.addEventListener("click", () => {
+    open_dialog();
+  });
+
+  addPlantDialog.addEventListener("close", () => {
+    document.body.classList.remove("overflow-hidden");
+    addPlantForm.reset();
+    submitbtn.textContent = "Ajouter";
+    edit_id = 0;
+  });
+  // form submission
+  addPlantForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!regex()) {
+      return;
+    }
+    if (edit_id != 0) {
+      plant_edit.name = dialog_name.value;
+      plant_edit.category = dialog_categorie.value;
+      plant_edit.exposition = dialog_exposition.value;
+      plant_edit.quantity = Number(dialog_quantite.value);
+      plant_edit.price = Number(dialog_prix.value);
+      plant_edit.image =
+        dialog_image.value ||
+        "assets/image/no-image-silhouette-icon-vector.webp";
+      edit_id = 0;
+    } else {
+      const newPlant = {
+        id: "plt-" + Date.now(),
+        name: dialog_name.value,
+        scientificName: "N/A",
+        category: dialog_categorie.value,
+        exposition: dialog_exposition.value,
+        watering: "Modéré",
+        quantity: Number(dialog_quantite.value),
+        price: Number(dialog_prix.value),
+        image:
+          dialog_image.value ||
+          "assets/image/no-image-silhouette-icon-vector.webp",
+      };
+      plant.unshift(newPlant);
+    }
+    localStorage.setItem("plants",JSON.stringify(plant))
+    submitbtn.textContent = "Ajouter";
+    addPlantForm.reset();
+    addPlantDialog.close();
+    displayPlants(plant);
+    kpis();
+  });
+
+  // Rechercher filtrer trier
+  Recharge.addEventListener("input", Rechercher_filtrer_trier);
+  Categorie.addEventListener("change", Rechercher_filtrer_trier);
+  trier.addEventListener("input", Rechercher_filtrer_trier);
+
   displayPlants(plant);
   kpis();
 }
 init();
-
-// Open the dialog
-openDialogBtn.addEventListener("click", () => {
-  error_nom.hidden = true;
-  error_categorie.hidden = true;
-  error_exposition.hidden = true;
-  error_quantite.hidden = true;
-  error_prix.hidden = true;
-  error_URL.hidden = true;
-  addPlantDialog.showModal();
-  document.body.classList.add("overflow-hidden");
-});
-
-openDialogBtnAside.addEventListener("click", () => {
-  error_nom.hidden = true;
-  error_categorie.hidden = true;
-  error_exposition.hidden = true;
-  error_quantite.hidden = true;
-  error_prix.hidden = true;
-  error_URL.hidden = true;
-  addPlantDialog.showModal();
-  document.body.classList.add("overflow-hidden");
-});
-
-addPlantDialog.addEventListener("close", () => {
-  document.body.classList.remove("overflow-hidden");
-  addPlantForm.reset();
-  submitbtn.textContent = "Ajouter";
-  edit_id = 0;
-});
-// form submission
-addPlantForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  if (!regex()) {
-    return;
-  }
-  if (edit_id != 0) {
-    plant_edit.name = dialog_name.value;
-    plant_edit.category = dialog_categorie.value;
-    plant_edit.exposition = dialog_exposition.value;
-    plant_edit.quantity = Number(dialog_quantite.value);
-    plant_edit.price = Number(dialog_prix.value);
-    plant_edit.image =
-      dialog_image.value || "assets/image/no-image-silhouette-icon-vector.webp";
-    edit_id = 0;
-  } else {
-    const newPlant = {
-      id: "plt-" + Date.now(),
-      name: dialog_name.value,
-      scientificName: "N/A",
-      category: dialog_categorie.value,
-      exposition: dialog_exposition.value,
-      watering: "Modéré",
-      quantity: Number(dialog_quantite.value),
-      price: Number(dialog_prix.value),
-      image:
-        dialog_image.value ||
-        "assets/image/no-image-silhouette-icon-vector.webp",
-    };
-    plant.unshift(newPlant);
-  }
-
-  submitbtn.textContent = "Ajouter";
-  addPlantForm.reset();
-  addPlantDialog.close();
-  displayPlants(plant);
-  kpis();
-});
