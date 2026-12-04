@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="script/script.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body  class="sm:ml-24 md:ml-64 ml-0 bg-gray-200 grid justify-center">
+    <!-- said bar -->
+    <aside
+      class="sm:flex sm:w-24 fixed left-0 hidden flex-col justify-between h-screen md:w-64 bg-emerald-950 p-6 text-white"
+    >
+      <nav class="space-y-2">
+        <a
+        href="#body"
+          class="mx-auto mb-6 flex items-center justify-center bg-white/20 h-11 w-11 rounded-lg text-lg"
+        >
+          FD
+      </a>
+        <a
+          href="#dashboard"
+          class=" nav-link flex items-center gap-3 rounded-xl  px-4 py-3"
+        >
+          <i
+            data-lucide="layout-dashboard"
+            class="h-5 w-5"
+            aria-hidden="true"
+          ></i>
+          <span class="sm:hidden md:flex">Tableau de bord</span>
+        </a>
+        
+        <a
+          href="#weather"
+          class="nav-link flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+        >
+          <i data-lucide="cloud-sun" class="h-5 w-5" aria-hidden="true"></i>
+          <span class="sm:hidden md:flex">Météo</span>
+        </a>
+
+        <a
+          href="#carts"
+          class="nav-link flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+        >
+          <i data-lucide="sprout" class="h-5 w-5" aria-hidden="true"></i>
+          <span class="sm:hidden md:flex">Inventaire</span>
+        </a>
+
+      </nav>
+      <button
+        id="openDialogBtn_aside"
+        class="sm:hidden md:flex items-center gap-2 cursor-pointer rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-700"
+      >
+        <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+        Ajouter une plante
+      </button>
+    </aside>
+
+    <!-- mobile buttom bar  -->
+    <section
+      class="sm:hidden fixed z-50 bottom-0 left-0 w-full grid grid-cols-3 bg-white rounded-t-xl"
+    >
+      <a
+        href="#dashboard"
+        class="flex flex-col items-center gap-3 rounded-xl bg-white/10 px-4 py-3"
+      >
+        <i
+          data-lucide="layout-dashboard"
+          class="h-5 w-5"
+          aria-hidden="true"
+        ></i>
+        <span>Tableau de bord</span>
+      </a>
+      
+      <a
+      href="#weather"
+      class="flex flex-col items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+      >
+      <i data-lucide="cloud-sun" class="h-5 w-5" aria-hidden="true"></i>
+      <span>Météo</span>
+    </a>
+    
+    <a
+      href="#carts"
+      class="flex flex-col items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/10"
+    >
+      <i data-lucide="sprout" class="h-5 w-5" aria-hidden="true"></i>
+      <span>Inventaire</span>
+    </a>
+    </section>
+    <!-- main content -->
+    <section  id="body" class=" flex h-16 p-3 items-center justify-center ">
+      <h3
+        class="sm:hidden mx-2 text-white flex items-center justify-center bg-emerald-700 h-11 w-11 rounded-lg text-lg"
+      >
+        FD
+      </h3>
+      <h3 class="text-green-800 font-bold text-2xl">Flora<span class="text-emerald-500">Desk</span></h3>
+
+      <button
+        id="openDialogBtn"
+        class="hidden sm:flex ml-auto items-center justify-center cursor-pointer gap-2 rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white md:w-50 hover:bg-emerald-700"
+      >
+        <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+        Ajouter une plante
+      </button>
+    </section>
+
+    <button
+  id="floatingAddPlantBtn"
+  type="button"
+  class="fixed bottom-24 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-800 text-white shadow-lg transition hover:scale-110 hover:bg-emerald-700 sm:hidden"
+>
+  <i data-lucide="plus" class="h-7 w-7" aria-hidden="true"></i>
+</button>
+
+    <section id="dashboard"
+      class="grid grid-cols-1 gap-5 px-6 py-4 md:grid-cols-2 items-center max-w-screen-xl"
+    >
+      <div>
+        <p class="font-semibold text-lg text-emerald-700">Aperçu du jour</p>
+        <p class="font-normal text-base text-gray-600">
+          Voici ce qui se passe dans votre pépinière aujourd’hui.
+        </p>
+      </div>
+      <button
+        id="openDialogBtnMain"
+        type="button"
+        class="flex sm:hidden ml-auto w-full items-center justify-center cursor-pointer gap-2 rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white md:w-50 hover:bg-emerald-700"
+      >
+        <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+        Ajouter une plante
+      </button>
+    </section>
+
+    <!-- kpis -->
+    <section 
+      class="grid grid-cols-1 xl:grid-cols-2 items-center justify-center max-w-screen-xl"
+    >
+      <div  class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center">
+        <div
+          class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]"
+        >
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+          >
+            <i data-lucide="box" class="h-5 w-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class="text-gray-600">Références</p>
+            <h3 id="References" class="text-green-800 font-bold text-lg">0</h3>
+            <p class="text-gray-600">plantes différentes</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+          >
+            <i data-lucide="layers" class="h-5 w-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class=" text-gray-600">Quantité totale</p>
+            <h3 id="Quantite_totale" class="text-green-800 font-bold text-lg">0</h3>
+            <p class="text-gray-600">unités en stock</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+          >
+            <i data-lucide="wallet" class="h-5 w-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class="text-gray-600">Valeur du stock</p>
+            <h3 id="Valeur_du_stock" class="text-green-800 font-bold text-lg">0</h3>
+            <p class="text-gray-600">valeur estimée</p>
+          </div>
+        </div>
+        <div class="flex gap-3 border border-red-400 rounded-xl mx-6 my-3 p-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-red-500"
+          >
+          <i data-lucide="triangle-alert" class="h-5 w-5 " aria-hidden="true"></i>
+          </div>
+          <div>
+            <p class="text-red-600">Stock critique</p>
+            <h3 id="Stock_critique" class="text-red-600 font-bold text-lg">0</h3>
+            <p class="text-gray-600">plantes en alerte</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- meteo -->
+
+
+       <div id="weather" class="m-6 grid gap-4 rounded-xl bg-emerald-800 p-4 text-white">
+
+  <div class="flex items-center gap-4">
+    <div class="flex-1">
+      <p class="mb-2 text-sm font-medium text-white/75">Météo locale</p>
+
+      <form id="weatherForm" class="flex gap-2">
+        <label for="weatherCity" class="sr-only">Nom de la ville</label>
+
+        <input
+          id="weatherCity"
+          type="text"
+          value="Youssoufia"
+          list="city-options"
+          placeholder="Ex. Youssoufia"
+
+          class="h-9 min-w-0 flex-1 rounded-lg border border-white/30 bg-white/10 px-3 text-sm text-white placeholder:text-white/60"
+        />
+        <datalist id="city-options"></datalist>
+
+        <button
+          type="submit"
+          id="weatherButton"
+          class="rounded-lg bg-white px-3 text-sm font-medium cursor-pointer text-emerald-900 hover:bg-emerald-50"
+        >
+          Voir
+        </button>
+      </form>
+
+      <p id="weatherStatus" class="mt-2 text-xs text-white/75" role="status" aria-live="polite"></p>
+    </div>
+
+  </div>
+  <p class=" mx-auto  text-6xl font-bold">
+    <span id="temperature">--</span>° C
+  </p>
+
+  <hr class="border-white/20" />
+
+  <div class="grid grid-cols-2 gap-3">
+    <div class="flex items-center gap-2">
+      <i data-lucide="wind" class="h-5 w-5 text-white/75" aria-hidden="true"></i>
+      <p class="text-sm text-white/75">
+        Vent<br />
+        <span id="wind" class="font-medium text-white">-- km/h</span>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <i data-lucide="droplet" class="h-5 w-5 text-white/75" aria-hidden="true"></i>
+      <p class="text-sm text-white/75">
+        Précipitations<br />
+        <span id="rain" class="font-medium text-white">-- mm</span>
+      </p>
+    </div>
+  </div>
+
+  <hr class="border-white/20" />
+
+  <div class="flex items-center gap-3 rounded-lg bg-white/10 p-3">
+    <i data-lucide="sun" class="h-5 w-5 text-white/80" aria-hidden="true"></i>
+    <p class="text-sm text-white/75">
+      Conseil pour <span id="adviceCity" class="font-medium text-white">Agadir</span><br />
+      <span id="advice">Chargement de la météo…</span>
+    </p>
+  </div>
+
+</div>
+
+    </section>
+
+    <!-- sercch filter sort -->
+
+    <section class="flex flex-col px-6 py-4 gap-3 max-w-screen-xl">
+      <div class=" flex justify-between items-center">
+        <div>
+          <p class="font-normal text-base text-gray-600">Votre catalogue</p>
+          <h3 class="text-green-800 font-bold text-2xl">
+            Inventaire des plantes
+          </h3>
+          <p class="font-normal text-base text-gray-600">
+            Gérez vos références, les quantités et les prix.
+          </p>
+        </div>
+        <p id="total_affiche" class="flex items-center justify-center font-normal text-base text-gray-600 bg-emerald-50 rounded-2xl w-48 h-9 px-2 py-1" >3 plantes affichées</p>
+      </div>
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 rounded-lg border border-gray-400 gap-2 px-6 py-4"
+      >
+        <label for="">
+          <p>Recharge</p>
+          <input
+            id="Recharge"
+            placeholder="Recharge"
+            class="w-full h-9 p-2 border border-gray-300 rounded-lg bg-gray-100"
+            type="text"
+          />
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <label for="Categorie">
+            <p>Catégorie</p>
+            <select
+              class="w-full h-9 border border-gray-300 rounded-lg bg-gray-100"
+              name="Categorie"
+              id="Categorie"
+            >
+              <option value="">Toutes les catégories</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Plante d'intérieur">Plante d’intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+          </label>
+          <label for="Trier">
+            <p>Trier par</p>
+            <select
+              class="w-full h-9 border border-gray-300 rounded-lg bg-gray-100"
+              name="Trier"
+              id="trier"
+            >
+                <option value="">Trier par...</option>
+                <option value="name-asc">Nom : A à Z</option>
+                <option value="name-desc">Nom : Z à A</option>
+                <option value="price-asc">Prix : croissant</option>
+                <option value="price-desc">Prix : décroissant</option>
+                <option value="quantity-asc">Stock : faible à élevé</option>
+                <option value="quantity-desc">Stock : élevé à faible</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- carts -->
+    <section
+      id="carts"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mx-auto"
+    >
+    </section>
+    <!-- aucun plant. -->
+   <section id="plante" hidden class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950">
+          <i data-lucide="sprout" class="h-9 w-9 text-emerald-800 " aria-hidden="true"></i>
+      <p>Aucun plante.</p>
+    </section>
+    <!-- Recherche : aucun résultat -->
+<section id="resultat"
+hidden
+class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950">
+  <i data-lucide="search-x" class="h-9 w-9 shrink-0 text-emerald-800" aria-hidden="true" ></i>
+  <p>Aucun résultat.</p>
+</section>
+
+<!-- Chargement -->
+<section
+id="Chargement"
+hidden
+  class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950"
+  role="status"
+  aria-live="polite"
+>
+  <i
+    data-lucide="loader-circle"
+    class="h-9 w-9 shrink-0 animate-spin text-emerald-800"
+    aria-hidden="true"
+  ></i>
+  <p>Chargement…</p>
+</section>
+
+    <section class="h-20"></section>
+
+    <dialog
+      id="addPlantDialog"
+      class="backdrop:backdrop-blur-md backdrop:bg-black/50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 fixed p-6 rounded-2xl shadow-xl w-full max-w-lg"
+    >
+      <form id="dialog_form" method="dialog" class="space-y-4">
+        <h2 class="text-xl font-bold text-emerald-800">Ajouter une plante</h2>
+
+        <label class="block">
+          <span class="text-gray-700">Nom de la plante *</span>
+          <input
+          id="dialog_name"
+          type="text"
+          name="name"
+          
+          class="w-full mt-1 p-2 border rounded-lg"
+          />
+          <span hidden id="error_nom" class="text-red-700">Please enter a valid plant name (2-50 characters, letters only).</span>
+        </label>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block">
+              <span class="text-gray-700">Catégorie *</span>
+              <select id="dialog_categorie" name="category"  class="w-full mt-1 p-2 border rounded-lg">
+                <option value="">Sélectionner...</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+              </select>
+          <span hidden id="error_categorie" class="text-red-700">Choisissez une catégorie.</span>
+
+            </label>
+          </div>
+          <div>
+            <label class="block">
+              <span class="text-gray-700">Exposition *</span>
+              <select id="dialog_exposition" name="exposition"  class="w-full mt-1 p-2 border rounded-lg">
+                <option value="">Sélectionner...</option>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+              </select>
+          <span hidden id="error_exposition" class="text-red-700">Choisissez une exposition.</span>
+
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block">
+              <span class="text-gray-700">Quantité *</span>
+              <input
+              id="dialog_quantite"
+                type="number"
+                name="quantity"
+                min="0"
+                
+                class="w-full mt-1 p-2 border rounded-lg"
+              />
+          <span hidden id="error_quantite" class="text-red-700">Please enter a valid positive integer for the quantity.</span>
+
+            </label>
+
+          </div>
+          <div>
+            <label class="block">
+              <span class="text-gray-700">Prix unitaire (DH) *</span>
+              <input
+                id="dialog_prix"
+                type="number"
+                name="price"
+                min="0"
+                
+                class="w-full mt-1 p-2 border rounded-lg"
+              />
+          <span hidden id="error_prix" class="text-red-700">Please enter a valid price (e.g., 15 or 15.50).</span>
+
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block">
+            <span class="text-gray-700">Image / URL</span>
+            <input
+              id="dialog_image"
+              type="url"
+              name="image"
+              placeholder="https://..."
+              
+              class="w-full mt-1 p-2 border rounded-lg"
+            />
+          <span hidden id="error_URL" class="text-red-700">Please enter a valid imge url</span>
+
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4">
+          <button
+            type="button"
+            onclick="addPlantDialog.close()"
+            class="px-4 py-2 text-gray-600 cursor-pointer border border-emerald-900 rounded-xl"
+          >
+            Annuler
+          </button>
+          <button
+            id="submitbtn"
+            type="submit"
+            class="px-4 py-2 bg-emerald-800 cursor-pointer text-white rounded-lg"
+          >
+            Ajouter
+          </button>
+        </div>
+      </form>
+    </dialog>
+</div>
+</section>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
