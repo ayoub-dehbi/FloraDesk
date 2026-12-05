@@ -295,7 +295,7 @@
             type="text"
           />
         </label>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-end">
           <label for="Categorie">
             <p>Catégorie</p>
             <select
@@ -327,6 +327,12 @@
                 <option value="quantity-desc">Stock : élevé à faible</option>
             </select>
           </label>
+          <button
+            id="resetFilters"
+            type="button"
+            class="flex w-fit h-9 items-center gap-2 rounded-lg border border-emerald-800 px-4 py-2 text-sm font-medium text-emerald-800 transition hover:bg-emerald-50">
+            <i data-lucide="rotate-ccw" class="h-4 w-4" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
     </section>
@@ -334,7 +340,7 @@
     <!-- carts -->
     <section
       id="carts"
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mx-auto"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mx-auto md:mx-2 "
     >
     </section>
     <!-- aucun plant. -->
@@ -343,28 +349,28 @@
       <p>Aucun plante.</p>
     </section>
     <!-- Recherche : aucun résultat -->
-<section id="resultat"
-hidden
-class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950">
-  <i data-lucide="search-x" class="h-9 w-9 shrink-0 text-emerald-800" aria-hidden="true" ></i>
-  <p>Aucun résultat.</p>
-</section>
+    <section id="resultat"
+    hidden
+    class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950">
+      <i data-lucide="search-x" class="h-9 w-9 shrink-0 text-emerald-800" aria-hidden="true" ></i>
+      <p>Aucun résultat.</p>
+    </section>
 
 <!-- Chargement -->
-<section
-id="Chargement"
-hidden
-  class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950"
-  role="status"
-  aria-live="polite"
->
-  <i
-    data-lucide="loader-circle"
-    class="h-9 w-9 shrink-0 animate-spin text-emerald-800"
-    aria-hidden="true"
-  ></i>
-  <p>Chargement…</p>
-</section>
+    <section
+    id="Chargement"
+    hidden
+      class="my-5 flex h-48 w-full items-center justify-center gap-3 rounded-xl bg-emerald-100 px-4 text-center text-2xl font-medium text-emerald-950"
+      role="status"
+      aria-live="polite"
+    >
+      <i
+        data-lucide="loader-circle"
+        class="h-9 w-9 shrink-0 animate-spin text-emerald-800"
+        aria-hidden="true"
+      ></i>
+      <p>Chargement…</p>
+    </section>
 
     <section class="h-20"></section>
 
