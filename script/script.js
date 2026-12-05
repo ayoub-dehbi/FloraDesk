@@ -54,9 +54,11 @@ const adviceCity = document.getElementById("adviceCity");
 const advice = document.getElementById("advice");
 const cityList = document.getElementById("city-options");
 
+// Rechercher filtrer trier
 const Recharge = document.getElementById("Recharge");
 const Categorie = document.getElementById("Categorie");
 const trier = document.getElementById("trier");
+const reset = document.getElementById("resetFilters");
 
 // message
 const resultat = document.getElementById("resultat");
@@ -396,6 +398,17 @@ async function cities(city) {
     console.log("test", data);
   } catch {}
 }
+// open_dialog
+function open_dialog() {
+    error_nom.hidden = true;
+    error_categorie.hidden = true;
+    error_exposition.hidden = true;
+    error_quantite.hidden = true;
+    error_prix.hidden = true;
+    error_URL.hidden = true;
+    addPlantDialog.showModal();
+    document.body.classList.add("overflow-hidden");
+  }
 
 // Rechercher filtrer trier
 function Rechercher_filtrer_trier() {
@@ -446,7 +459,6 @@ async function init() {
     plant = await fetchPlants();
     localStorage.setItem("plants",JSON.stringify(plant))
   }else{
-
     plant = JSON.parse(localStorage.getItem("plants"))
   }
   console.log("plant" ,plant);
@@ -486,16 +498,7 @@ async function init() {
     });
   });
 
-  function open_dialog() {
-    error_nom.hidden = true;
-    error_categorie.hidden = true;
-    error_exposition.hidden = true;
-    error_quantite.hidden = true;
-    error_prix.hidden = true;
-    error_URL.hidden = true;
-    addPlantDialog.showModal();
-    document.body.classList.add("overflow-hidden");
-  }
+  
 
   // Open the dialog
   floatingAddPlantBtn.addEventListener("click", () => {
@@ -559,10 +562,17 @@ async function init() {
     kpis();
   });
 
-  // Rechercher filtrer trier
+  // Rechercher filtrer trier reset
   Recharge.addEventListener("input", Rechercher_filtrer_trier);
   Categorie.addEventListener("change", Rechercher_filtrer_trier);
   trier.addEventListener("input", Rechercher_filtrer_trier);
+  reset.addEventListener("click",(e)=>{
+    e.preventDefault()
+    Recharge.textContent = ""
+    Categorie.selectedIndex = 0 
+    trier.selectedIndex = 0
+    displayPlants(plant)
+  })
 
   displayPlants(plant);
   kpis();
