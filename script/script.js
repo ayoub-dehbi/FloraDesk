@@ -9,7 +9,6 @@ const dialog = document.getElementById("addPlantDialog");
 const addPlantDialog = document.getElementById("addPlantDialog");
 const openDialogBtn = document.getElementById("openDialogBtn");
 const openDialogBtnMain = document.getElementById("openDialogBtnMain");
-const openDialogBtnAside = document.getElementById("openDialogBtn_aside");
 const floatingAddPlantBtn = document.getElementById("floatingAddPlantBtn");
 const addPlantForm = document.getElementById("dialog_form");
 
@@ -64,10 +63,6 @@ const reset = document.getElementById("resetFilters");
 const resultat = document.getElementById("resultat");
 const plante = document.getElementById("plante");
 const Chargement = document.getElementById("Chargement");
-
-
-
-
 
 
 // fetch and load plants data
@@ -317,11 +312,11 @@ function kpis() {
   References.textContent = plant.filter((plant) => plant.quantity > 0).length;
   Quantite_totale.textContent = plant.reduce((total, plant) => {
     return total + Number(plant.quantity);
-  }, 0);
+  }, 0).toLocaleString("fr-FR");
   Valeur_du_stock.textContent =
     plant.reduce((total, plant) => {
       return total + Number(plant.quantity) * Number(plant.price);
-    }, 0) + " DH";
+    }, 0).toLocaleString("fr-FR") + " DH";
   Stock_critique.textContent = plant.filter(
     (plant) => plant.quantity <= 5,
   ).length;
@@ -508,10 +503,6 @@ async function init() {
     open_dialog();
   });
   openDialogBtnMain.addEventListener("click", () => {
-    open_dialog();
-  });
-
-  openDialogBtnAside.addEventListener("click", () => {
     open_dialog();
   });
 

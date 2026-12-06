@@ -8,7 +8,7 @@
     <script type="module" src="script/script.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
-  <body  class="sm:ml-24 md:ml-64 ml-0 bg-gray-200 grid justify-center">
+  <body  class="sm:ml-24 md:ml-64 ml-0 bg-[#f4f5f0] grid justify-center">
     <!-- said bar -->
     <aside
       class="sm:flex sm:w-24 fixed left-0 hidden flex-col justify-between h-screen md:w-64 bg-emerald-950 p-6 text-white"
@@ -49,13 +49,15 @@
         </a>
 
       </nav>
-      <button
-        id="openDialogBtn_aside"
-        class="sm:hidden md:flex items-center gap-2 cursor-pointer rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-700"
-      >
-        <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
-        Ajouter une plante
-      </button>
+      <div class="flex items-center gap-3 rounded-xl border border-white/10 p-4 sm:h-15"  >
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 sm:bg-white/0" >
+          <i data-lucide="sprout" class="h-5 w-5" aria-hidden="true"></i>
+        </div>
+        <div class="sm:hidden md:flex">
+          <p class="text-sm font-medium" >Besoin d'aide ?</p>
+          <p class="text-xs text-white/60" >Consultez notre guide</p>
+        </div>
+      </div>
     </aside>
 
     <!-- mobile buttom bar  -->
@@ -141,10 +143,10 @@
     >
       <div  class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center">
         <div
-          class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]"
+          class="flex gap-3 shadow-sm hover:shadow-md transition border border-emerald-200 bg-emerald-50 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]"
         >
           <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800"
           >
             <i data-lucide="box" class="h-5 w-5" aria-hidden="true"></i>
           </div>
@@ -155,9 +157,9 @@
           </div>
         </div>
 
-        <div class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4">
+        <div class="flex shadow-sm hover:shadow-md transition gap-3 border bg-sky-50 border-sky-200 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]">
           <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800"
           >
             <i data-lucide="layers" class="h-5 w-5" aria-hidden="true"></i>
           </div>
@@ -168,9 +170,9 @@
           </div>
         </div>
 
-        <div class="flex gap-3 border border-gray-400 rounded-xl mx-6 my-3 p-4">
+        <div class="flex shadow-sm hover:shadow-md transition gap-3 border bg-amber-50 border-amber-200 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]">
           <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-[#426b50]"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800"
           >
             <i data-lucide="wallet" class="h-5 w-5" aria-hidden="true"></i>
           </div>
@@ -180,14 +182,14 @@
             <p class="text-gray-600">valeur estimée</p>
           </div>
         </div>
-        <div class="flex gap-3 border border-red-400 rounded-xl mx-6 my-3 p-4">
+        <div class="flex gap-3 shadow-sm hover:shadow-md transition border border-red-300 bg-red-50 rounded-xl mx-6 my-3 p-4 min-w-[250px] min-h-[90px]">
           <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf3e9] text-red-500"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700"
           >
           <i data-lucide="triangle-alert" class="h-5 w-5 " aria-hidden="true"></i>
           </div>
           <div>
-            <p class="text-red-600">Stock critique</p>
+            <p class="text-red-600 font-semibold">Stock critique</p>
             <h3 id="Stock_critique" class="text-red-600 font-bold text-lg">0</h3>
             <p class="text-gray-600">plantes en alerte</p>
           </div>
@@ -197,7 +199,7 @@
       <!-- meteo -->
 
 
-       <div id="weather" class="m-6 grid gap-4 rounded-xl bg-emerald-800 p-4 text-white">
+       <div id="weather" class="m-6 grid gap-4 shadow-md hover:shadow-xl transition rounded-xl bg-emerald-800 p-4 text-white">
 
   <div class="flex items-center gap-4">
     <div class="flex-1">
@@ -290,7 +292,7 @@
           <p>Recharge</p>
           <input
             id="Recharge"
-            placeholder="Recharge"
+            placeholder="Ex. Menthe"
             class="w-full h-9 p-2 border border-gray-300 rounded-lg bg-gray-100"
             type="text"
           />
