@@ -234,6 +234,7 @@ function displayPlants(plantsArray) {
     article.appendChild(infoDiv);
     carts.appendChild(article);
   });
+  lucide.createIcons();
 }
 //  edit plants
 function edit_plant(id) {
