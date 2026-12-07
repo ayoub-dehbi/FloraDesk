@@ -1,3 +1,4 @@
+
 let plant = [];
 let edit_id = 0;
 let plant_edit;
@@ -45,7 +46,7 @@ const form = document.getElementById("weatherForm");
 const cityInput = document.getElementById("weatherCity");
 const weatherButton = document.getElementById("weatherButton");
 const statusMessage = document.getElementById("weatherStatus");
-
+// output meteo
 const temperature = document.getElementById("temperature");
 const rain = document.getElementById("rain");
 const wind = document.getElementById("wind");
@@ -236,7 +237,7 @@ function displayPlants(plantsArray) {
   });
   lucide.createIcons();
 }
-//  edit plants
+// edit plants
 function edit_plant(id) {
   edit_id = id;
   plant_edit = plant.find((plant) => plant.id == id);
@@ -250,7 +251,7 @@ function edit_plant(id) {
   submitbtn.textContent = "Modifier";
   addPlantDialog.showModal();
 }
-//  delet plants
+// delet plants
 function delete_plant(id) {
   if (!confirm("Êtes-vous sûr ?")) return;
   plant = plant.filter((plant) => plant.id !== id);
@@ -337,6 +338,11 @@ async function getweater(city) {
     );
     const geocodingData = await geocodingResponse.json();
     const place = geocodingData.results?.[0];
+    if (!place)
+    {
+      statusMessage.textContent = "ville introuvable"
+      return
+    }
 
     const weatherResponse = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`,
@@ -404,8 +410,7 @@ function open_dialog() {
     error_URL.hidden = true;
     addPlantDialog.showModal();
     document.body.classList.add("overflow-hidden");
-  }
-
+}
 // Rechercher filtrer trier
 function Rechercher_filtrer_trier() {
   // Recharge
